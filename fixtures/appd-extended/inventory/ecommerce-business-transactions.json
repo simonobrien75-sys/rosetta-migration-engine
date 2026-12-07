@@ -1,0 +1,10 @@
+[
+  {"id": 3001, "name": "Checkout", "entryPointType": "SERVLET", "internalName": "/shop/checkout", "tierId": 102, "tierName": "Checkout", "background": false},
+  {"id": 3002, "name": "Payment Authorize", "entryPointType": "WEB_SERVICE", "internalName": "PaymentService.authorize", "tierId": 103, "tierName": "Payment", "background": false},
+  {"id": 3003, "name": "/api/cart/add", "entryPointType": "SERVLET", "internalName": "/api/cart/add", "tierId": 101, "tierName": "Web", "background": false},
+  {"id": 3004, "name": "/api/cart/view", "entryPointType": "SERVLET", "internalName": "/api/cart/view", "tierId": 101, "tierName": "Web", "background": false},
+  {"id": 3005, "name": "Product Search", "entryPointType": "SERVLET", "internalName": "/search", "tierId": 101, "tierName": "Web", "background": false},
+  {"id": 3006, "name": "StockController.Reserve", "entryPointType": "ASP_DOTNET_WEB_SERVICE", "internalName": "Inventory.Api.StockController.Reserve", "tierId": 104, "tierName": "Inventory", "background": false},
+  {"id": 3007, "name": "NightlyReconcileJob", "entryPointType": "POJO", "internalName": "com.example.batch.ReconcileJob.run", "tierId": 105, "tierName": "Legacy-Batch", "background": true},
+  {"id": 3008, "name": "_APPDYNAMICS_DEFAULT_TX_", "entryPointType": "SERVLET", "internalName": "_APPDYNAMICS_DEFAULT_TX_", "tierId": 101, "tierName": "Web", "background": false}
+]

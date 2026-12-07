@@ -1,0 +1,1557 @@
+{
+ "uid": "stress-zoo",
+ "title": "Stress: PromQL zoo",
+ "schemaVersion": 39,
+ "templating": {
+  "list": [
+   {
+    "name": "job",
+    "type": "query",
+    "query": "label_values(up, job)",
+    "current": {
+     "value": "node-exporter"
+    }
+   },
+   {
+    "name": "instance",
+    "type": "query",
+    "query": "label_values(node_load1{job=\"$job\"}, instance)",
+    "multi": true,
+    "includeAll": true
+   },
+   {
+    "name": "namespace",
+    "type": "custom",
+    "query": "default,prod"
+   },
+   {
+    "name": "interval",
+    "type": "interval",
+    "query": "1m,5m,10m"
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "CPU busy by mode",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (mode) (rate(node_cpu_seconds_total{mode!=\"idle\"}[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "CPU busy %",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "type": "gauge",
+   "title": "CPU irate",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(irate(node_cpu_seconds_total{mode=~\"user|system\"}[1m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 4,
+   "type": "table",
+   "title": "CPU without cpu label",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum without (cpu) (rate(node_cpu_seconds_total[$__rate_interval]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 5,
+   "type": "bargauge",
+   "title": "CPU share of total",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (mode) (rate(node_cpu_seconds_total[5m])) / on() group_left sum(rate(node_cpu_seconds_total[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 6,
+   "type": "graph",
+   "title": "CPU count",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count(count by (cpu) (node_cpu_seconds_total))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 7,
+   "type": "singlestat",
+   "title": "Load per core",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 24
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load1 / scalar(count(count by (cpu) (node_cpu_seconds_total)))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 8,
+   "type": "heatmap",
+   "title": "Load bool",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 24
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load1 > bool 4",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Load unless",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 32
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load1 unless node_load5 > 10",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 10,
+   "type": "stat",
+   "title": "Load 10m avg",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 32
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "avg_over_time(node_load1[10m])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "gauge",
+   "title": "Load p90 30m",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "quantile_over_time(0.9, node_load1[30m])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "table",
+   "title": "Load 1h ago",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load1 offset 1h",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 13,
+   "type": "bargauge",
+   "title": "Load change vs 1h",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 48
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load1 - node_load1 offset 1h",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 14,
+   "type": "graph",
+   "title": "Max CPU rate 30m (subquery)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 48
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max_over_time(rate(node_cpu_seconds_total[1m])[30m:1m])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 15,
+   "type": "singlestat",
+   "title": "Memory used %",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 56
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "(node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 16,
+   "type": "heatmap",
+   "title": "Memory trend",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 56
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "deriv(node_memory_MemAvailable_bytes[15m])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "Memory clamp",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 64
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "clamp_min(node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes, 0.1)",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "stat",
+   "title": "Disk free ratio",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 64
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay\"}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 19,
+   "type": "gauge",
+   "title": "Disk full in 4h",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 72
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "predict_linear(node_filesystem_avail_bytes{mountpoint=\"/\"}[6h], 4 * 3600) < 0",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 20,
+   "type": "table",
+   "title": "Disk sizes sorted",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 72
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sort_desc(sum by (mountpoint) (node_filesystem_size_bytes))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 21,
+   "type": "bargauge",
+   "title": "Top network rx",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 80
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "topk(5, sum by (device) (rate(node_network_receive_bytes_total[5m])))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 22,
+   "type": "graph",
+   "title": "Net bits",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 80
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(node_network_receive_bytes_total{device!~\"lo|veth.*\"}[5m]) * 8",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 23,
+   "type": "singlestat",
+   "title": "Net tx 1h",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 88
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "increase(node_network_transmit_bytes_total[1h])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 24,
+   "type": "heatmap",
+   "title": "Net rx+tx",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 88
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(rate(node_network_receive_bytes_total[5m])) + sum(rate(node_network_transmit_bytes_total[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 25,
+   "type": "timeseries",
+   "title": "Disk IO util",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 96
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(node_disk_io_time_seconds_total[5m]) * 100",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 26,
+   "type": "stat",
+   "title": "Disk read MB/s",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 96
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (device) (rate(node_disk_read_bytes_total[5m])) / 1024 / 1024",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 27,
+   "type": "gauge",
+   "title": "Uptime",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 104
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - node_boot_time_seconds",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 28,
+   "type": "table",
+   "title": "Reboots",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 104
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "changes(node_boot_time_seconds[1d])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 29,
+   "type": "bargauge",
+   "title": "Host label",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 112
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "label_replace(node_load1, \"host\", \"$1\", \"instance\", \"(.*):.*\")",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 30,
+   "type": "graph",
+   "title": "Absent exporter",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 112
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "absent(up{job=\"node-exporter\"})",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 31,
+   "type": "singlestat",
+   "title": "Scrape up",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 120
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "up{job=~\"$job\"}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 32,
+   "type": "heatmap",
+   "title": "Variables",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 120
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(node_cpu_seconds_total{instance=~\"$instance\", job=\"$job\", mode=\"user\"}[$__interval])",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 33,
+   "type": "timeseries",
+   "title": "p95 latency by route",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 128
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_server_request_duration_seconds_bucket[5m])))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 34,
+   "type": "stat",
+   "title": "p99 latency GET/POST",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 128
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{method=~\"GET|POST\"}[1m])))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 35,
+   "type": "gauge",
+   "title": "p50 latency",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 136
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.5, rate(http_server_request_duration_seconds_bucket[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 36,
+   "type": "table",
+   "title": "Error ratio 5xx",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 136
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(rate(http_server_request_duration_seconds_count{status=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 37,
+   "type": "bargauge",
+   "title": "Mean latency",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 144
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(rate(http_server_request_duration_seconds_sum[5m])) / sum(rate(http_server_request_duration_seconds_count[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 38,
+   "type": "graph",
+   "title": "Requests by status",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 144
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (status) (rate(http_server_request_duration_seconds_count[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 39,
+   "type": "singlestat",
+   "title": "Apdex-ish",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 152
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "(sum(rate(http_server_request_duration_seconds_bucket{le=\"0.25\"}[5m])) + sum(rate(http_server_request_duration_seconds_bucket{le=\"1\"}[5m]))) / 2 / sum(rate(http_server_request_duration_seconds_count[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 40,
+   "type": "heatmap",
+   "title": "Summary p99 (unsupported)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 152
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rpc_duration_seconds{quantile=\"0.99\"}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 41,
+   "type": "timeseries",
+   "title": "Container CPU by pod",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 160
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{container!=\"\", namespace=\"$namespace\"}[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 42,
+   "type": "stat",
+   "title": "Many metrics (>10 keys)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 160
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(node_load1) + sum(node_load5) + sum(node_load15) + sum(node_boot_time_seconds) + sum(node_memory_MemTotal_bytes) + sum(node_memory_MemAvailable_bytes) + sum(node_filesystem_size_bytes) + sum(node_filesystem_avail_bytes) + sum(rate(node_cpu_seconds_total[5m])) + sum(rate(node_network_receive_bytes_total[5m])) + sum(rate(node_network_transmit_bytes_total[5m])) + sum(rate(node_disk_read_bytes_total[5m]))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 43,
+   "type": "gauge",
+   "title": "Nested aggregation",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 168
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max(avg by (instance) (rate(node_cpu_seconds_total{mode=\"user\"}[5m])))",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "steps": [
+       {
+        "value": null,
+        "color": "green"
+       },
+       {
+        "value": 80,
+        "color": "red"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 44,
+   "type": "table",
+   "title": "Comparison filter",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 168
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.2",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  },
+  {
+   "id": 45,
+   "type": "bargauge",
+   "title": "Or fallback",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 176
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "node_load15 or node_load5",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "hide": false,
+     "legendFormat": "{{instance}}"
+    }
+   ],
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   }
+  }
+ ]
+}

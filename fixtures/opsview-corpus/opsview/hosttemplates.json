@@ -1,0 +1,510 @@
+{
+ "list": [
+  {
+   "name": "OS - Linux Base",
+   "description": "Modelled on the Monitoring Plugins check_load/check_disk/check_swap/check_users/check_ntp_time option syntax and the check names of Opsview's published 'OS - Unix Base' style Opspacks.",
+   "_provenance": "Modelled on the Monitoring Plugins check_load/check_disk/check_swap/check_users/check_ntp_time option syntax and the check names of Opsview's published 'OS - Unix Base' style Opspacks.",
+   "servicechecks": [
+    {
+     "name": "Load Average"
+    },
+    {
+     "name": "Load Average (small host)"
+    },
+    {
+     "name": "Load Average (per CPU)"
+    },
+    {
+     "name": "Disk: /"
+    },
+    {
+     "name": "Disk: /var"
+    },
+    {
+     "name": "Disk: /home"
+    },
+    {
+     "name": "Disk: /var/log (MB)"
+    },
+    {
+     "name": "Disk: /backup (5G suffix)"
+    },
+    {
+     "name": "Disk: /archive (units GB)"
+    },
+    {
+     "name": "Disk: / and /var (two partitions)"
+    },
+    {
+     "name": "Disk: all filesystems"
+    },
+    {
+     "name": "Disk inodes: /data"
+    },
+    {
+     "name": "Disk: /srv (host macros)"
+    },
+    {
+     "name": "Memory"
+    },
+    {
+     "name": "Memory (free)"
+    },
+    {
+     "name": "Memory (macros)"
+    },
+    {
+     "name": "Swap"
+    },
+    {
+     "name": "CPU"
+    },
+    {
+     "name": "CPU iowait"
+    },
+    {
+     "name": "Zombie processes"
+    },
+    {
+     "name": "Total processes"
+    },
+    {
+     "name": "Uptime"
+    },
+    {
+     "name": "Logged-in users"
+    },
+    {
+     "name": "NTP offset"
+    },
+    {
+     "name": "Backup stamp age"
+    },
+    {
+     "name": "Syslog errors"
+    },
+    {
+     "name": "Host Alive"
+    },
+    {
+     "name": "Auto-restart agent"
+    },
+    {
+     "name": "Disk: /tmp (auto cleanup)"
+    },
+    {
+     "name": "Load (event handler)"
+    }
+   ]
+  },
+  {
+   "name": "OS - Linux Threshold Variants",
+   "description": "Synthetic: exercises every Nagios threshold range form (N, N:, ~:N, N:M, @N:M), %-vs-absolute, units and per-host macros, using check_cpu/check_mem/check_disk/check_load syntax.",
+   "_provenance": "Synthetic: exercises every Nagios threshold range form (N, N:, ~:N, N:M, @N:M), %-vs-absolute, units and per-host macros, using check_cpu/check_mem/check_disk/check_load syntax.",
+   "servicechecks": [
+    {
+     "name": "Disk: /srv (host macros)"
+    },
+    {
+     "name": "Memory (macros)"
+    },
+    {
+     "name": "CPU (~:N form)"
+    },
+    {
+     "name": "CPU (0:N form)"
+    },
+    {
+     "name": "CPU (two-sided)"
+    },
+    {
+     "name": "Memory (inside range)"
+    },
+    {
+     "name": "Memory (free, N: form)"
+    },
+    {
+     "name": "Load (single value)"
+    },
+    {
+     "name": "CPU (decimal)"
+    },
+    {
+     "name": "Disk (no thresholds)"
+    },
+    {
+     "name": "Swap (garbled)"
+    },
+    {
+     "name": "CPU (macro in range)"
+    },
+    {
+     "name": "Load (macro triplet)"
+    }
+   ]
+  },
+  {
+   "name": "OS - Linux Processes",
+   "description": "Monitoring Plugins check_procs syntax (-C command, -s state, -w/-c ranges); names follow Opsview's process-monitoring Opspack conventions.",
+   "_provenance": "Monitoring Plugins check_procs syntax (-C command, -s state, -w/-c ranges); names follow Opsview's process-monitoring Opspack conventions.",
+   "servicechecks": [
+    {
+     "name": "Process: sshd"
+    },
+    {
+     "name": "Process: crond"
+    },
+    {
+     "name": "Process: chronyd"
+    },
+    {
+     "name": "Process: rsyslogd"
+    },
+    {
+     "name": "Process: httpd count"
+    },
+    {
+     "name": "Process: java heap proxy"
+    },
+    {
+     "name": "Process: nrpe"
+    }
+   ]
+  },
+  {
+   "name": "OS - Windows Base (NSClient)",
+   "description": "NSClient++ check_nt variables (CPULOAD, MEMUSE, USEDDISKSPACE, SERVICESTATE, PROCSTATE, UPTIME) as documented by NSClient++; check_nrpe counter checks follow the NSClient++ CheckCounter syntax.",
+   "_provenance": "NSClient++ check_nt variables (CPULOAD, MEMUSE, USEDDISKSPACE, SERVICESTATE, PROCSTATE, UPTIME) as documented by NSClient++; check_nrpe counter checks follow the NSClient++ CheckCounter syntax.",
+   "servicechecks": [
+    {
+     "name": "Windows CPU Load"
+    },
+    {
+     "name": "Windows Memory Usage"
+    },
+    {
+     "name": "Windows Drive C:"
+    },
+    {
+     "name": "Windows Drive D:"
+    },
+    {
+     "name": "Windows Uptime"
+    },
+    {
+     "name": "Windows Service: Spooler"
+    },
+    {
+     "name": "Windows Service: W3SVC"
+    },
+    {
+     "name": "Windows Process: sqlservr.exe"
+    },
+    {
+     "name": "Windows Pagefile"
+    },
+    {
+     "name": "Windows Event Log errors"
+    },
+    {
+     "name": "Windows Updates pending"
+    },
+    {
+     "name": "NRPE responding"
+    }
+   ]
+  },
+  {
+   "name": "Network - SNMP Device",
+   "description": "SNMP polling checks in Opsview's service-check shape (oid / comparison / value fields) using standard MIB-II and widely documented vendor OIDs; check_icmp/check_ping per Monitoring Plugins.",
+   "_provenance": "SNMP polling checks in Opsview's service-check shape (oid / comparison / value fields) using standard MIB-II and widely documented vendor OIDs; check_icmp/check_ping per Monitoring Plugins.",
+   "servicechecks": [
+    {
+     "name": "Network Ping"
+    },
+    {
+     "name": "Network Latency (icmp)"
+    },
+    {
+     "name": "Host Alive (device)"
+    },
+    {
+     "name": "Interface Gi0/1 status"
+    },
+    {
+     "name": "Interface Gi0/1 in-octets rate"
+    },
+    {
+     "name": "Interface Gi0/1 out-octets rate"
+    },
+    {
+     "name": "Device CPU 5min"
+    },
+    {
+     "name": "Device memory used"
+    },
+    {
+     "name": "Device uptime"
+    },
+    {
+     "name": "Device temperature"
+    },
+    {
+     "name": "Fan state"
+    },
+    {
+     "name": "UPS battery status"
+    }
+   ]
+  },
+  {
+   "name": "Web - HTTP Services",
+   "description": "Monitoring Plugins check_http/check_tcp documented options; names follow Opsview's web Opspack conventions.",
+   "_provenance": "Monitoring Plugins check_http/check_tcp documented options; names follow Opsview's web Opspack conventions.",
+   "servicechecks": [
+    {
+     "name": "HTTP - shop frontend"
+    },
+    {
+     "name": "HTTP - API status"
+    },
+    {
+     "name": "HTTP - login page (fast)"
+    },
+    {
+     "name": "HTTP - redirect follow"
+    },
+    {
+     "name": "HTTP - host macro"
+    },
+    {
+     "name": "TCP 443"
+    },
+    {
+     "name": "TCP 3306"
+    },
+    {
+     "name": "Apache workers"
+    },
+    {
+     "name": "Tomcat heap"
+    },
+    {
+     "name": "Nginx status"
+    }
+   ]
+  },
+  {
+   "name": "Web - Certificates and Content",
+   "description": "check_http -S/-C certificate-expiry and -s content-match options from the Monitoring Plugins documentation.",
+   "_provenance": "check_http -S/-C certificate-expiry and -s content-match options from the Monitoring Plugins documentation.",
+   "servicechecks": [
+    {
+     "name": "HTTPS cert expiry"
+    },
+    {
+     "name": "HTTPS cert expiry (api)"
+    },
+    {
+     "name": "Content: welcome string"
+    },
+    {
+     "name": "Content: no error banner"
+    },
+    {
+     "name": "SSL cert (ssl_cert plugin)"
+    }
+   ]
+  },
+  {
+   "name": "Network Services",
+   "description": "Monitoring Plugins check_dns/check_smtp/check_ssh/check_ftp/check_imap/check_ldap/check_ntp documented options.",
+   "_provenance": "Monitoring Plugins check_dns/check_smtp/check_ssh/check_ftp/check_imap/check_ldap/check_ntp documented options.",
+   "servicechecks": [
+    {
+     "name": "DNS lookup"
+    },
+    {
+     "name": "DNS lookup (ms form)"
+    },
+    {
+     "name": "SMTP"
+    },
+    {
+     "name": "SSH"
+    },
+    {
+     "name": "FTP"
+    },
+    {
+     "name": "IMAP"
+    },
+    {
+     "name": "LDAP"
+    },
+    {
+     "name": "NTP peer"
+    }
+   ]
+  },
+  {
+   "name": "DB - MySQL",
+   "description": "Monitoring Plugins check_mysql and the community check_mysql_health plugin option syntax.",
+   "_provenance": "Monitoring Plugins check_mysql and the community check_mysql_health plugin option syntax.",
+   "servicechecks": [
+    {
+     "name": "TCP 3306"
+    },
+    {
+     "name": "MySQL connection"
+    },
+    {
+     "name": "MySQL replication"
+    },
+    {
+     "name": "MySQL threads connected"
+    },
+    {
+     "name": "MySQL slow queries"
+    },
+    {
+     "name": "MySQL InnoDB buffer hit ratio"
+    }
+   ]
+  },
+  {
+   "name": "DB - PostgreSQL",
+   "description": "Monitoring Plugins check_pgsql and community check_postgres option syntax.",
+   "_provenance": "Monitoring Plugins check_pgsql and community check_postgres option syntax.",
+   "servicechecks": [
+    {
+     "name": "PostgreSQL connection"
+    },
+    {
+     "name": "PostgreSQL connections"
+    },
+    {
+     "name": "PostgreSQL replication lag"
+    },
+    {
+     "name": "PostgreSQL database size"
+    },
+    {
+     "name": "PostgreSQL locks"
+    }
+   ]
+  },
+  {
+   "name": "DB - Oracle",
+   "description": "Community check_oracle_health syntax plus invented in-house wrapper scripts (typical of Oracle estates).",
+   "_provenance": "Community check_oracle_health syntax plus invented in-house wrapper scripts (typical of Oracle estates).",
+   "servicechecks": [
+    {
+     "name": "Oracle tablespace USERS"
+    },
+    {
+     "name": "Oracle ASM diskgroup"
+    },
+    {
+     "name": "Oracle buffer hit ratio"
+    },
+    {
+     "name": "Oracle archive log space"
+    },
+    {
+     "name": "Oracle batch jobs failed"
+    }
+   ]
+  },
+  {
+   "name": "Opsview - Component Monitoring",
+   "description": "Names follow Opsview's own component-monitoring Opspack ('Opsview Agent', 'Opsview Master' style); plugin names are illustrative.",
+   "_provenance": "Names follow Opsview's own component-monitoring Opspack ('Opsview Agent', 'Opsview Master' style); plugin names are illustrative.",
+   "servicechecks": [
+    {
+     "name": "Opsview Agent"
+    },
+    {
+     "name": "Opsview Master load"
+    },
+    {
+     "name": "Opsview Result Queue"
+    },
+    {
+     "name": "Opsview Slave Status"
+    },
+    {
+     "name": "Opsview Rest API"
+    }
+   ]
+  },
+  {
+   "name": "Application - Business Scripts",
+   "description": "Invented in-house business-logic scripts, representative of the long tail every estate has. No Dynatrace equivalent exists without extensions.",
+   "_provenance": "Invented in-house business-logic scripts, representative of the long tail every estate has. No Dynatrace equivalent exists without extensions.",
+   "servicechecks": [
+    {
+     "name": "Order queue depth"
+    },
+    {
+     "name": "Batch job freshness"
+    },
+    {
+     "name": "Payment gateway latency"
+    },
+    {
+     "name": "Report generation exit"
+    },
+    {
+     "name": "ETL row count delta"
+    }
+   ]
+  },
+  {
+   "name": "SNMP - Traps and Passive",
+   "description": "Passive and SNMP-trap service checks in Opsview's checktype shape; trap names are standard MIB-II traps.",
+   "_provenance": "Passive and SNMP-trap service checks in Opsview's checktype shape; trap names are standard MIB-II traps.",
+   "servicechecks": [
+    {
+     "name": "Nightly backup completed"
+    },
+    {
+     "name": "Cron heartbeat"
+    },
+    {
+     "name": "linkDown trap"
+    },
+    {
+     "name": "coldStart trap"
+    },
+    {
+     "name": "authenticationFailure trap"
+    }
+   ]
+  },
+  {
+   "name": "Storage - SNMP Appliance",
+   "description": "SNMP polling of generic storage-appliance style OIDs (illustrative; no vendor data).",
+   "_provenance": "SNMP polling of generic storage-appliance style OIDs (illustrative; no vendor data).",
+   "servicechecks": [
+    {
+     "name": "Pool usage %"
+    },
+    {
+     "name": "Volume latency ms"
+    },
+    {
+     "name": "Disk failed count"
+    },
+    {
+     "name": "Controller state"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "rows": 15,
+  "allrows": 15,
+  "totalpages": 1
+ }
+}

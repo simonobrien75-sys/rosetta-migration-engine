@@ -1,0 +1,2 @@
+appd_application,appd_kind,appd_tier,appd_name,dt_entity_type,dt_entity_id,dt_entity_name,dt_endpoint,dql_filter,confidence,score,method,status,owner,notes
+ecommerce,application,,ecommerce,tag,,appd.application:ecommerce,,,manual,1.00,manual,approved,team-ecommerce,demo: every ecommerce host/process/service carries the appd.application:ecommerce tag (host group / DT_TAGS / auto-tag rule)

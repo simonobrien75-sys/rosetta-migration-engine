@@ -1,0 +1,267 @@
+{
+  "application": "ecommerce",
+  "healthRules": [
+    {
+      "id": 101,
+      "name": "CPU utilization is too high",
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "TIER_NODE_HARDWARE"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "CPU utilization is too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Hardware Resources|CPU|%Busy",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 90
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "CPU utilization is too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Hardware Resources|CPU|%Busy",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 75
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 102,
+      "name": "Average Response Time too high",
+      "enabled": true,
+      "useDataFromLastNMinutes": 15,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "OVERALL_APPLICATION_PERFORMANCE"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Average Response Time too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Overall Application Performance|Average Response Time (ms)",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 1500
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Average Response Time too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Overall Application Performance|Average Response Time (ms)",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 800
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 103,
+      "name": "Errors per Minute too high",
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "OVERALL_APPLICATION_PERFORMANCE"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Errors per Minute too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Overall Application Performance|Errors per Minute",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 50
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Errors per Minute too high",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Overall Application Performance|Errors per Minute",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 10
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 104,
+      "name": "Checkout queue depth",
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "CUSTOM"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Checkout queue depth",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Application Infrastructure Performance|Checkout|Custom Metrics|Queue|Depth",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 500
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Checkout queue depth",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Application Infrastructure Performance|Checkout|Custom Metrics|Queue|Depth",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "SPECIFIC_TYPE",
+                  "compareCondition": "GREATER_THAN_SPECIFIC_VALUE",
+                  "compareValue": 100
+                }
+              },
+              "triggerEnabled": false,
+              "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 105,
+      "name": "BT response time much higher than normal",
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "affects": {
+        "affectedEntityType": "BUSINESS_TRANSACTION_PERFORMANCE"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Average Response Time Baseline",
+              "shortName": "A",
+              "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC",
+                "metricAggregateFunction": "VALUE",
+                "metricPath": "Business Transaction Performance|Average Response Time (ms)",
+                "metricEvalDetail": {
+                  "metricEvalDetailType": "BASELINE_TYPE",
+                  "baselineCondition": "GREATER_THAN_BASELINE",
+                  "baselineName": "All data - Last 15 days",
+                  "compareValue": 3,
+                  "baselineUnit": "STANDARD_DEVIATIONS"
+                }
+              }
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    }
+  ]
+}

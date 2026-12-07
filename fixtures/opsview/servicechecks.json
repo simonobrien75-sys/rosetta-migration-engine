@@ -1,0 +1,130 @@
+{
+  "list": [
+    {
+      "id": 1,
+      "name": "Load Average",
+      "plugin": {
+        "name": "check_load"
+      },
+      "args": "-w 5,4,3 -c 10,8,6",
+      "check_attempts": 3,
+      "servicegroup": {
+        "name": "OS"
+      },
+      "hosttemplates": [
+        {
+          "name": "OS - Linux Base"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Disk: /",
+      "plugin": {
+        "name": "check_disk"
+      },
+      "args": "-w 20% -c 10% -p /",
+      "check_attempts": 3,
+      "servicegroup": {
+        "name": "OS"
+      },
+      "hosttemplates": [
+        {
+          "name": "OS - Linux Base"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Disk: /var",
+      "plugin": {
+        "name": "check_disk"
+      },
+      "args": "--warning=2048 --critical=1024 --path=/var",
+      "check_attempts": 3,
+      "servicegroup": {
+        "name": "OS"
+      },
+      "hosttemplates": [
+        {
+          "name": "OS - Linux Base"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Memory",
+      "plugin": {
+        "name": "check_mem"
+      },
+      "args": "-f -w 20 -c 10",
+      "check_attempts": 3,
+      "servicegroup": {
+        "name": "OS"
+      },
+      "hosttemplates": [
+        {
+          "name": "OS - Linux Base"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    },
+    {
+      "id": 5,
+      "name": "HTTP - shop frontend",
+      "plugin": {
+        "name": "check_http"
+      },
+      "args": "-H shop.example.com -u /health -w 2 -c 5 -t 10",
+      "check_attempts": 2,
+      "servicegroup": {
+        "name": "Web"
+      },
+      "hosttemplates": [
+        {
+          "name": "Web - Frontend"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Oracle tablespace USERS",
+      "plugin": {
+        "name": "check_oracle_tablespace"
+      },
+      "args": "-s USERS -w 85 -c 95",
+      "check_attempts": 3,
+      "servicegroup": {
+        "name": "Database"
+      },
+      "hosttemplates": [
+        {
+          "name": "DB - Oracle"
+        }
+      ],
+      "check_period": {
+        "name": "24x7"
+      }
+    }
+  ],
+  "summary": {
+    "rows": 6,
+    "allrows": 6,
+    "page": 1,
+    "totalpages": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "default_owner": "team-observability",
+  "owners": {
+    "grafana": "team-infrastructure",
+    "appd": "team-ecommerce",
+    "opsview": "team-infrastructure"
+  },
+  "folder_owners": {
+    "Payments": "team-payments"
+  },
+  "teams": {
+    "team-infrastructure": {"name": "Infrastructure", "email": "infra@example.com", "responsibilities": ["infrastructure", "operations"]},
+    "team-ecommerce": {"name": "Ecommerce", "email": "ecommerce@example.com", "responsibilities": ["development", "operations"]},
+    "team-payments": {"name": "Payments", "email": "payments@example.com", "responsibilities": ["development", "lineOfBusiness"]}
+  },
+  "management_zones": {
+    "_comment": "legacy: only used with --management-zones",
+    "team-infrastructure": "MZ-Infrastructure",
+    "team-ecommerce": "MZ-Ecommerce",
+    "team-payments": "MZ-Payments"
+  }
+}

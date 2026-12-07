@@ -1,0 +1,159 @@
+{
+ "uid": "stress-legacy",
+ "title": "Stress: legacy schema",
+ "schemaVersion": 14,
+ "rows": [
+  {
+   "title": "Legacy row 0",
+   "panels": [
+    {
+     "id": 300,
+     "type": "singlestat",
+     "title": "Legacy 0.0",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "sum by (mode) (rate(node_cpu_seconds_total{mode!=\"idle\"}[5m]))"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 301,
+     "type": "singlestat",
+     "title": "Legacy 0.1",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 302,
+     "type": "graph",
+     "title": "Legacy 0.2",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "sum(irate(node_cpu_seconds_total{mode=~\"user|system\"}[1m]))"
+      }
+     ],
+     "span": 6
+    }
+   ]
+  },
+  {
+   "title": "Legacy row 1",
+   "panels": [
+    {
+     "id": 310,
+     "type": "singlestat",
+     "title": "Legacy 1.0",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "sum without (cpu) (rate(node_cpu_seconds_total[$__rate_interval]))"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 311,
+     "type": "singlestat",
+     "title": "Legacy 1.1",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "sum by (mode) (rate(node_cpu_seconds_total[5m])) / on() group_left sum(rate(node_cpu_seconds_total[5m]))"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 312,
+     "type": "singlestat",
+     "title": "Legacy 1.2",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "count(count by (cpu) (node_cpu_seconds_total))"
+      }
+     ],
+     "span": 6
+    }
+   ]
+  },
+  {
+   "title": "Legacy row 2",
+   "panels": [
+    {
+     "id": 320,
+     "type": "singlestat",
+     "title": "Legacy 2.0",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "node_load1 / scalar(count(count by (cpu) (node_cpu_seconds_total)))"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 321,
+     "type": "singlestat",
+     "title": "Legacy 2.1",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "node_load1 > bool 4"
+      }
+     ],
+     "span": 6
+    },
+    {
+     "id": 322,
+     "type": "graph",
+     "title": "Legacy 2.2",
+     "targets": [
+      {
+       "refId": "A",
+       "expr": "node_load1 unless node_load5 > 10"
+      }
+     ],
+     "span": 6
+    }
+   ]
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "job",
+    "type": "query",
+    "query": "label_values(up, job)",
+    "current": {
+     "value": "node-exporter"
+    }
+   },
+   {
+    "name": "instance",
+    "type": "query",
+    "query": "label_values(node_load1{job=\"$job\"}, instance)",
+    "multi": true,
+    "includeAll": true
+   },
+   {
+    "name": "namespace",
+    "type": "custom",
+    "query": "default,prod"
+   },
+   {
+    "name": "interval",
+    "type": "interval",
+    "query": "1m,5m,10m"
+   }
+  ]
+ }
+}

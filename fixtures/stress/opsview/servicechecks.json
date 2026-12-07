@@ -1,0 +1,1135 @@
+{
+ "list": [
+  {
+   "id": 5001,
+   "name": "Stress 01: check_load -w 5,4,3 -c 10,8,6 -r",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 5,4,3 -c 10,8,6 -r",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5002,
+   "name": "Stress 02: check_load --warning=@1:5 --critical=~:",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "--warning=@1:5 --critical=~:10",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5003,
+   "name": "Stress 03: check_disk -w 20% -c 10% -p / -p /var -",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 20% -c 10% -p / -p /var -X tmpfs -X overlay",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5004,
+   "name": "Stress 04: check_disk -w 2048 -c 1024 -u MB -A -i",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 2048 -c 1024 -u MB -A -i '.*docker.*'",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5005,
+   "name": "Stress 05: check_disk -w %DISKWARN% -c %DISKCRIT%",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w %DISKWARN% -c %DISKCRIT% -p %MOUNTPOINT%",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5006,
+   "name": "Stress 06: check_swap -w 50% -c 20%",
+   "plugin": {
+    "name": "check_swap"
+   },
+   "args": "-w 50% -c 20%",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5007,
+   "name": "Stress 07: check_procs -w 250 -c 400 -s Z",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-w 250 -c 400 -s Z",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5008,
+   "name": "Stress 08: check_procs -C java -a 'tomcat' -c 1:1",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C java -a 'tomcat' -c 1:1",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5009,
+   "name": "Stress 09: check_users -w 5 -c 10",
+   "plugin": {
+    "name": "check_users"
+   },
+   "args": "-w 5 -c 10",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5010,
+   "name": "Stress 10: check_memory -w 80 -c 90 -f",
+   "plugin": {
+    "name": "check_memory"
+   },
+   "args": "-w 80 -c 90 -f",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5011,
+   "name": "Stress 11: check_http -H $HOSTADDRESS$ -S --sni -u",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H $HOSTADDRESS$ -S --sni -u /health -e 200,204 -r '\"status\":\\s*\"UP\"' -w 2 -c 5",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5012,
+   "name": "Stress 12: check_http -H shop.example.com -S -C 30",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H shop.example.com -S -C 30,14",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5013,
+   "name": "Stress 13: check_http -I 10.0.0.5 -p 8443 -S -k 'X",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-I 10.0.0.5 -p 8443 -S -k 'X-Env: prod' -t 20",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5014,
+   "name": "Stress 14: check_tcp -H $HOSTADDRESS$ -p 5432 -w",
+   "plugin": {
+    "name": "check_tcp"
+   },
+   "args": "-H $HOSTADDRESS$ -p 5432 -w 0.5 -c 1",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5015,
+   "name": "Stress 15: check_dns -H example.com -s 8.8.8.8 -a",
+   "plugin": {
+    "name": "check_dns"
+   },
+   "args": "-H example.com -s 8.8.8.8 -a 93.184.216.34",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5016,
+   "name": "Stress 16: check_smtp -H mail.example.com -S -p 58",
+   "plugin": {
+    "name": "check_smtp"
+   },
+   "args": "-H mail.example.com -S -p 587",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5017,
+   "name": "Stress 17: check_ssh -p 2222 $HOSTADDRESS$",
+   "plugin": {
+    "name": "check_ssh"
+   },
+   "args": "-p 2222 $HOSTADDRESS$",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5018,
+   "name": "Stress 18: check_ping -H $HOSTADDRESS$ -w 100.0,20",
+   "plugin": {
+    "name": "check_ping"
+   },
+   "args": "-H $HOSTADDRESS$ -w 100.0,20% -c 500.0,60% -p 5",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5019,
+   "name": "Stress 19: check_ntp_time -H pool.ntp.org -w 0.5 -c 1",
+   "plugin": {
+    "name": "check_ntp_time"
+   },
+   "args": "-H pool.ntp.org -w 0.5 -c 1",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5020,
+   "name": "Stress 20: check_ssl_cert -H example.com -w 30 -c 7 --",
+   "plugin": {
+    "name": "check_ssl_cert"
+   },
+   "args": "-H example.com -w 30 -c 7 --rootcert-file /etc/ssl/ca.pem",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5021,
+   "name": "Stress 21: check_snmp -H $HOSTADDRESS$ -C %SNMP_CO",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -C %SNMP_COMMUNITY% -o .1.3.6.1.4.1.2021.10.1.3.1 -w 5 -c 10",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5022,
+   "name": "Stress 22: check_snmp -H $HOSTADDRESS$ -P 3 -L aut",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -P 3 -L authPriv -U opsview -a SHA -x AES -o ifInOctets.2,ifOutOctets.2 -w 80000000 -c 95000000 --rate",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5023,
+   "name": "Stress 23: check_snmp_interface -H $HOSTADDRESS$ -n eth0 -w",
+   "plugin": {
+    "name": "check_snmp_interface"
+   },
+   "args": "-H $HOSTADDRESS$ -n eth0 -w 80 -c 90",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5024,
+   "name": "Stress 24: check_nrpe -H $HOSTADDRESS$ -c check_di",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c check_disk -a '-w 15% -c 5% -p /data'",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5025,
+   "name": "Stress 25: check_nrpe -H $HOSTADDRESS$ -c check_cu",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c check_custom_queue -a 500 1000 orders",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5026,
+   "name": "Stress 26: check_by_ssh -H $HOSTADDRESS$ -C '/usr/li",
+   "plugin": {
+    "name": "check_by_ssh"
+   },
+   "args": "-H $HOSTADDRESS$ -C '/usr/lib/nagios/plugins/check_load -w 4,3,2 -c 8,6,4'",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5027,
+   "name": "Stress 27: check_nt -H $HOSTADDRESS$ -v CPULOAD",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -v CPULOAD -l 5,80,90",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5028,
+   "name": "Stress 28: check_nt -H $HOSTADDRESS$ -v USEDDISK",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -v USEDDISKSPACE -l C -w 85 -c 95",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5029,
+   "name": "Stress 29: check_nt -H $HOSTADDRESS$ -v SERVICES",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -v SERVICESTATE -l W3SVC,MSSQLSERVER",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5030,
+   "name": "Stress 30: check_wmi_plus -H $HOSTADDRESS$ -m checkcpu",
+   "plugin": {
+    "name": "check_wmi_plus"
+   },
+   "args": "-H $HOSTADDRESS$ -m checkcpu -w 80 -c 90",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5031,
+   "name": "Stress 31: check_mysql -H db1 -u monitor -p %DBPASS",
+   "plugin": {
+    "name": "check_mysql"
+   },
+   "args": "-H db1 -u monitor -p %DBPASS% -S -w 30 -c 60",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5032,
+   "name": "Stress 32: check_pgsql -H db2 -d orders -w 2 -c 5",
+   "plugin": {
+    "name": "check_pgsql"
+   },
+   "args": "-H db2 -d orders -w 2 -c 5",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5033,
+   "name": "Stress 33: check_oracle --tablespace USERS 90 95",
+   "plugin": {
+    "name": "check_oracle"
+   },
+   "args": "--tablespace USERS 90 95",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5034,
+   "name": "Stress 34: check_mssql_health --mode connection-time -w 1",
+   "plugin": {
+    "name": "check_mssql_health"
+   },
+   "args": "--mode connection-time -w 1 -c 5",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5035,
+   "name": "Stress 35: check_jmx -U service:jmx:rmi:///jndi/r",
+   "plugin": {
+    "name": "check_jmx"
+   },
+   "args": "-U service:jmx:rmi:///jndi/rmi://app1:9010/jmxrmi -O java.lang:type=Memory -A HeapMemoryUsage -K used -w 3000000000 -c 3500000000",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5036,
+   "name": "Stress 36: check_redis -H cache1 -w 80 -c 90 --memo",
+   "plugin": {
+    "name": "check_redis"
+   },
+   "args": "-H cache1 -w 80 -c 90 --memory_utilization",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5037,
+   "name": "Stress 37: check_rabbitmq_queue -H mq1 --queue orders -w 100",
+   "plugin": {
+    "name": "check_rabbitmq_queue"
+   },
+   "args": "-H mq1 --queue orders -w 1000 -c 5000",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5038,
+   "name": "Stress 38: check_kafka_lag --group billing -w 10000 -c",
+   "plugin": {
+    "name": "check_kafka_lag"
+   },
+   "args": "--group billing -w 10000 -c 50000",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5039,
+   "name": "Stress 39: check_file_age -w 3600 -c 7200 -f /var/back",
+   "plugin": {
+    "name": "check_file_age"
+   },
+   "args": "-w 3600 -c 7200 -f /var/backups/nightly.tar.gz",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5040,
+   "name": "Stress 40: check_log -F /var/log/app.log -O /tmp/",
+   "plugin": {
+    "name": "check_log"
+   },
+   "args": "-F /var/log/app.log -O /tmp/app.old -q 'FATAL|OutOfMemory'",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5041,
+   "name": "Stress 41: check_dummy 0 'passive placeholder'",
+   "plugin": {
+    "name": "check_dummy"
+   },
+   "args": "0 'passive placeholder'",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5042,
+   "name": "Stress 42: custom_check_orders.sh --region eu-west-2 --thresho",
+   "plugin": {
+    "name": "custom_check_orders.sh"
+   },
+   "args": "--region eu-west-2 --threshold 42",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5043,
+   "name": "Stress 43: check_load",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5044,
+   "name": "Stress 44: check_disk -w 10% -c 5% -W 10% -K 5% -p",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 10% -c 5% -W 10% -K 5% -p /",
+   "check_attempts": 1,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5045,
+   "name": "Stress 45: check_cpu_stats.sh -w 70 -c 90",
+   "plugin": {
+    "name": "check_cpu_stats.sh"
+   },
+   "args": "-w 70 -c 90",
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5046,
+   "name": "Stress 46: check_http -H $_HOSTFQDN$ -u '/api/v1/p",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H $_HOSTFQDN$ -u '/api/v1/ping?full=true&x=%20y' --onredirect=follow",
+   "check_attempts": 1,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "workhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": ""
+  },
+  {
+   "id": 5047,
+   "name": "Stress 47: check_iostat -d sda -w 100,1000,1000 -c 2",
+   "plugin": {
+    "name": "check_iostat"
+   },
+   "args": "-d sda -w 100,1000,1000 -c 200,2000,2000",
+   "check_attempts": 5,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  },
+  {
+   "id": 5048,
+   "name": "Stress 48: check_netint -n 'eth*' -w 80% -c 95%",
+   "plugin": {
+    "name": "check_netint"
+   },
+   "args": "-n 'eth*' -w 80% -c 95%",
+   "check_attempts": 3,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Windows"
+   },
+   "hosttemplates": [
+    {
+     "name": "Windows - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "24x7"
+   },
+   "flap_detection_enabled": 1,
+   "event_handler": ""
+  },
+  {
+   "id": 5049,
+   "name": "Stress 49: check_cluster --service -l 'web pool' -d $",
+   "plugin": {
+    "name": "check_cluster"
+   },
+   "args": "--service -l 'web pool' -d $SERVICESTATEID:web1:HTTP$,$SERVICESTATEID:web2:HTTP$ -w 1 -c 2",
+   "check_attempts": 5,
+   "check_interval": 60,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - Stress"
+    }
+   ],
+   "check_period": {
+    "name": "nonworkhours"
+   },
+   "flap_detection_enabled": 0,
+   "event_handler": "restart_service"
+  }
+ ],
+ "summary": {
+  "rows": 49,
+  "allrows": 49
+ }
+}

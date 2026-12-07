@@ -1,0 +1,4041 @@
+{
+ "list": [
+  {
+   "id": 1,
+   "name": "Load Average",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 5,4,3 -c 10,8,6",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "load triplet -> three detectors",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     5
+    ],
+    [
+     "warning",
+     "ABOVE",
+     4
+    ],
+    [
+     "warning",
+     "ABOVE",
+     3
+    ],
+    [
+     "critical",
+     "ABOVE",
+     10
+    ],
+    [
+     "critical",
+     "ABOVE",
+     8
+    ],
+    [
+     "critical",
+     "ABOVE",
+     6
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Load Average (small host)",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 1.5,1.2,1.0 -c 3.0,2.5,2.0",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "float triplet",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     1.5
+    ],
+    [
+     "warning",
+     "ABOVE",
+     1.2
+    ],
+    [
+     "warning",
+     "ABOVE",
+     1.0
+    ],
+    [
+     "critical",
+     "ABOVE",
+     3.0
+    ],
+    [
+     "critical",
+     "ABOVE",
+     2.5
+    ],
+    [
+     "critical",
+     "ABOVE",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Load Average (per CPU)",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-r -w 0.7,0.6,0.5 -c 1.5,1.2,1.0",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "-r normalises by CPU count; unit differs from host load"
+  },
+  {
+   "id": 4,
+   "name": "Disk: /",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 20% -c 10% -p /",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "free % thresholds",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     20
+    ],
+    [
+     "critical",
+     "BELOW",
+     10
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Disk: /var",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 15% -c 8% -p /var",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "free % thresholds",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     15
+    ],
+    [
+     "critical",
+     "BELOW",
+     8
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Disk: /home",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 25% -c 12% -p /home",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "free % thresholds",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     25
+    ],
+    [
+     "critical",
+     "BELOW",
+     12
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Disk: /var/log (MB)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 2048 -c 1024 -p /var/log",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "absolute MB free",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     2147483648
+    ],
+    [
+     "critical",
+     "BELOW",
+     1073741824
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Disk: /backup (5G suffix)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 5G -c 2G -p /backup",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "size suffix G",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     5368709120
+    ],
+    [
+     "critical",
+     "BELOW",
+     2147483648
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Disk: /archive (units GB)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 100 -c 50 -u GB -p /archive",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "-u GB changes threshold unit",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     107374182400
+    ],
+    [
+     "critical",
+     "BELOW",
+     53687091200
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Disk: / and /var (two partitions)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 10% -c 5% -p / -p /var",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "repeated -p: one detector per mount point",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     10
+    ],
+    [
+     "critical",
+     "BELOW",
+     5
+    ],
+    [
+     "warning",
+     "BELOW",
+     10
+    ],
+    [
+     "critical",
+     "BELOW",
+     5
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Disk: all filesystems",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 15% -c 7% -A -x /dev/shm",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "no single mount point; all filesystems"
+  },
+  {
+   "id": 12,
+   "name": "Disk inodes: /data",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-W 10% -K 5% -p /data",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "inode thresholds (-W/-K); no inode metric mapped"
+  },
+  {
+   "id": 13,
+   "name": "Disk: /srv (host macros)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w %DISK_WARNING% -c %DISK_CRITICAL% -p /srv",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    },
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "per-host macro thresholds; no value to migrate"
+  },
+  {
+   "id": 14,
+   "name": "Memory",
+   "plugin": {
+    "name": "check_mem"
+   },
+   "args": "-u -w 85 -c 95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "used %",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     85
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Memory (free)",
+   "plugin": {
+    "name": "check_mem"
+   },
+   "args": "-f -w 15 -c 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "free % inverted to used %",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     85
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Memory (macros)",
+   "plugin": {
+    "name": "check_mem"
+   },
+   "args": "-u -w %MEM_WARN% -c %MEM_CRIT%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    },
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "per-host macro thresholds"
+  },
+  {
+   "id": 17,
+   "name": "Swap",
+   "plugin": {
+    "name": "check_swap"
+   },
+   "args": "-w 50% -c 25%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "free % needs swap total to convert"
+  },
+  {
+   "id": 18,
+   "name": "CPU",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w 80 -c 95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "plain percent",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "name": "CPU iowait",
+   "plugin": {
+    "name": "check_cpu_stats"
+   },
+   "args": "-w 20 -c 40 -t iowait",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "iowait has no mapped metric"
+  },
+  {
+   "id": 20,
+   "name": "Zombie processes",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-w 5 -c 10 -s Z",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no zombie-process metric"
+  },
+  {
+   "id": 21,
+   "name": "Total processes",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-w 250 -c 400",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no host process-count metric verified"
+  },
+  {
+   "id": 22,
+   "name": "Uptime",
+   "plugin": {
+    "name": "check_uptime"
+   },
+   "args": "",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "host restart/availability events are built in"
+  },
+  {
+   "id": 23,
+   "name": "Logged-in users",
+   "plugin": {
+    "name": "check_users"
+   },
+   "args": "-w 5 -c 10",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 24,
+   "name": "NTP offset",
+   "plugin": {
+    "name": "check_ntp_time"
+   },
+   "args": "-H pool.ntp.org -w 0.5 -c 1",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 25,
+   "name": "Backup stamp age",
+   "plugin": {
+    "name": "check_file_age"
+   },
+   "args": "-f /var/run/backup.stamp -w 90000 -c 180000",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "file age; custom"
+  },
+  {
+   "id": 26,
+   "name": "Syslog errors",
+   "plugin": {
+    "name": "check_log"
+   },
+   "args": "-F /var/log/messages -O /tmp/messages.old -q ERROR",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "log pattern; use Dynatrace log ingest, not a metric alert"
+  },
+  {
+   "id": 27,
+   "name": "Host Alive",
+   "plugin": {
+    "name": "check_icmp"
+   },
+   "args": "-H $HOSTADDRESS$",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "host availability is built in where OneAgent is installed"
+  },
+  {
+   "id": 28,
+   "name": "Auto-restart agent",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C nrpe -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "restart_nrpe.sh",
+   "description": "",
+   "_expected": "manual",
+   "_why": "has an event handler (remediation) which needs a Dynatrace Workflow"
+  },
+  {
+   "id": 29,
+   "name": "Disk: /tmp (auto cleanup)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-w 20% -c 10% -p /tmp",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "clean_tmp.sh",
+   "description": "",
+   "_expected": "manual",
+   "_why": "event handler runs a clean-up script; needs a Workflow"
+  },
+  {
+   "id": 30,
+   "name": "Load (event handler)",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 8,6,4 -c 16,12,8",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Base"
+    }
+   ],
+   "event_handler": "dump_top.sh",
+   "description": "",
+   "_expected": "manual",
+   "_why": "event handler present; remediation is not migrated"
+  },
+  {
+   "id": 31,
+   "name": "CPU (~:N form)",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w ~:80 -c ~:95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "~:N means alert above N",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 32,
+   "name": "CPU (0:N form)",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w 0:80 -c 0:95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "0:N is equivalent to N",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 33,
+   "name": "CPU (two-sided)",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w 10:90 -c 5:95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "alerts outside 10..90: needs a second detector for the low side",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     90
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Memory (inside range)",
+   "plugin": {
+    "name": "check_mem"
+   },
+   "args": "-u -w @80:100 -c @95:100",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "@ range: alert inside 80..100, i.e. above 80",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Memory (free, N: form)",
+   "plugin": {
+    "name": "check_mem"
+   },
+   "args": "-f -w 15: -c 5:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "N: means alert below N",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     85
+    ],
+    [
+     "critical",
+     "ABOVE",
+     95
+    ]
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Load (single value)",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 5 -c 10",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "single value for a load triplet; period ambiguous"
+  },
+  {
+   "id": 37,
+   "name": "CPU (decimal)",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w 82.5 -c 96.25",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "decimal thresholds",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     82.5
+    ],
+    [
+     "critical",
+     "ABOVE",
+     96.25
+    ]
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Disk (no thresholds)",
+   "plugin": {
+    "name": "check_disk"
+   },
+   "args": "-p /mnt/ro",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "check with no thresholds"
+  },
+  {
+   "id": 39,
+   "name": "Swap (garbled)",
+   "plugin": {
+    "name": "check_swap"
+   },
+   "args": "-w fifty -c 25%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "unparseable warning threshold must not be dropped silently"
+  },
+  {
+   "id": 40,
+   "name": "CPU (macro in range)",
+   "plugin": {
+    "name": "check_cpu"
+   },
+   "args": "-w ~:%CPU_WARN% -c ~:%CPU_CRIT%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "macro inside a range"
+  },
+  {
+   "id": 41,
+   "name": "Load (macro triplet)",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w %LOAD_W1%,%LOAD_W5%,%LOAD_W15% -c 10,8,6",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Threshold Variants"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "partially macro-driven triplet"
+  },
+  {
+   "id": 42,
+   "name": "Process: sshd",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C sshd -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built into OneAgent/Davis"
+  },
+  {
+   "id": 43,
+   "name": "Process: crond",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C crond -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built into OneAgent/Davis"
+  },
+  {
+   "id": 44,
+   "name": "Process: chronyd",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C chronyd -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built into OneAgent/Davis"
+  },
+  {
+   "id": 45,
+   "name": "Process: rsyslogd",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C rsyslogd -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built into OneAgent/Davis"
+  },
+  {
+   "id": 46,
+   "name": "Process: httpd count",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C httpd -w 5:200 -c 1:400",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "process count range; no verified metric"
+  },
+  {
+   "id": 47,
+   "name": "Process: java heap proxy",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C java -a 'Xmx4g' -w 1:3 -c 1:5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "argument-matched process count"
+  },
+  {
+   "id": 48,
+   "name": "Process: nrpe",
+   "plugin": {
+    "name": "check_procs"
+   },
+   "args": "-C nrpe -c 1:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Linux Processes"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built in"
+  },
+  {
+   "id": 49,
+   "name": "Windows CPU Load",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v CPULOAD -l 5,80,90",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "5-minute average semantics",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     90
+    ]
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Windows Memory Usage",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v MEMUSE -w 80 -c 90",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "used %",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     80
+    ],
+    [
+     "critical",
+     "ABOVE",
+     90
+    ]
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Windows Drive C:",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v USEDDISKSPACE -l C -w 80 -c 90",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "used % -> free %",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     20
+    ],
+    [
+     "critical",
+     "BELOW",
+     10
+    ]
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Windows Drive D:",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v USEDDISKSPACE -l D -w 85 -c 95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "used % -> free %",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "BELOW",
+     15
+    ],
+    [
+     "critical",
+     "BELOW",
+     5
+    ]
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Windows Uptime",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v UPTIME",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "host restart events are built in"
+  },
+  {
+   "id": 54,
+   "name": "Windows Service: Spooler",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v SERVICESTATE -d SHOWALL -l Spooler",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "service availability is built in"
+  },
+  {
+   "id": 55,
+   "name": "Windows Service: W3SVC",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v SERVICESTATE -d SHOWALL -l W3SVC",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "service availability is built in"
+  },
+  {
+   "id": 56,
+   "name": "Windows Process: sqlservr.exe",
+   "plugin": {
+    "name": "check_nt"
+   },
+   "args": "-H $HOSTADDRESS$ -p 12489 -v PROCSTATE -d SHOWALL -l sqlservr.exe",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "process availability is built in"
+  },
+  {
+   "id": 57,
+   "name": "Windows Pagefile",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c CheckCounter -a \"Counter=\\Paging File(_Total)\\% Usage\" MaxWarn=50 MaxCrit=80",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "NSClient counter syntax; no mapped metric"
+  },
+  {
+   "id": 58,
+   "name": "Windows Event Log errors",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c CheckEventLog -a file=application filter=\"generated gt -1h AND level eq error\" MaxWarn=1 MaxCrit=5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "event log; use Dynatrace log ingest"
+  },
+  {
+   "id": 59,
+   "name": "Windows Updates pending",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c check_wsus_pending -a 10 20",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "custom PowerShell script"
+  },
+  {
+   "id": 60,
+   "name": "NRPE responding",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "OS"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "OS - Windows Base (NSClient)"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "agent reachability is built in"
+  },
+  {
+   "id": 61,
+   "name": "Network Ping",
+   "plugin": {
+    "name": "check_ping"
+   },
+   "args": "-H $HOSTADDRESS$ -w 100.0,20% -c 500.0,60% -p 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "RTT/loss needs a Synthetic ICMP monitor"
+  },
+  {
+   "id": 62,
+   "name": "Network Latency (icmp)",
+   "plugin": {
+    "name": "check_icmp"
+   },
+   "args": "-H $HOSTADDRESS$ -w 200,20% -c 500,60% -n 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "RTT/loss needs a Synthetic ICMP monitor"
+  },
+  {
+   "id": 63,
+   "name": "Host Alive (device)",
+   "plugin": {
+    "name": "check_icmp"
+   },
+   "args": "-H $HOSTADDRESS$",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "default reachability check"
+  },
+  {
+   "id": 64,
+   "name": "Interface Gi0/1 status",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "ifOperStatus; SNMP extension needed",
+   "oid": ".1.3.6.1.2.1.2.2.1.8.1",
+   "warning_value": "",
+   "critical_value": "1",
+   "warning_comparison": "!=",
+   "critical_comparison": "!="
+  },
+  {
+   "id": 65,
+   "name": "Interface Gi0/1 in-octets rate",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "ifInOctets rate; SNMP extension needed",
+   "oid": ".1.3.6.1.2.1.2.2.1.10.1",
+   "warning_value": "80000000",
+   "critical_value": "95000000",
+   "warning_comparison": ">",
+   "critical_comparison": ">",
+   "calculate_rate": "1"
+  },
+  {
+   "id": 66,
+   "name": "Interface Gi0/1 out-octets rate",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "ifOutOctets rate",
+   "oid": ".1.3.6.1.2.1.2.2.1.16.1",
+   "warning_value": "80000000",
+   "critical_value": "95000000",
+   "warning_comparison": ">",
+   "critical_comparison": ">",
+   "calculate_rate": "1"
+  },
+  {
+   "id": 67,
+   "name": "Device CPU 5min",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "vendor CPU OID",
+   "oid": ".1.3.6.1.4.1.9.2.1.58.0",
+   "warning_value": "70",
+   "critical_value": "90",
+   "warning_comparison": ">",
+   "critical_comparison": ">"
+  },
+  {
+   "id": 68,
+   "name": "Device memory used",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "vendor memory OID",
+   "oid": ".1.3.6.1.4.1.9.9.48.1.1.1.5.1",
+   "warning_value": "800000000",
+   "critical_value": "900000000",
+   "warning_comparison": ">",
+   "critical_comparison": ">"
+  },
+  {
+   "id": 69,
+   "name": "Device uptime",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -C $SNMP_COMMUNITY$ -o .1.3.6.1.2.1.1.3.0 -w 100: -c 10:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "sysUpTime via check_snmp"
+  },
+  {
+   "id": 70,
+   "name": "Device temperature",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -C $SNMP_COMMUNITY$ -o .1.3.6.1.4.1.9.9.13.1.3.1.3.1007 -w 55 -c 65",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "vendor OID"
+  },
+  {
+   "id": 71,
+   "name": "Fan state",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -C $SNMP_COMMUNITY$ -o .1.3.6.1.4.1.9.9.13.1.4.1.3.1006 -r 1",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "string/regex match on OID"
+  },
+  {
+   "id": 72,
+   "name": "UPS battery status",
+   "plugin": {
+    "name": "check_snmp"
+   },
+   "args": "-H $HOSTADDRESS$ -C $SNMP_COMMUNITY$ -o .1.3.6.1.2.1.33.1.2.1.0 -w 3 -c 4",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network - SNMP Device"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "UPS-MIB"
+  },
+  {
+   "id": 73,
+   "name": "Pool usage %",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Storage"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Storage - SNMP Appliance"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "illustrative storage OID",
+   "oid": ".1.3.6.1.4.1.99999.1.2.1.0",
+   "warning_value": "80",
+   "critical_value": "90",
+   "warning_comparison": ">",
+   "critical_comparison": ">"
+  },
+  {
+   "id": 74,
+   "name": "Volume latency ms",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Storage"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Storage - SNMP Appliance"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "illustrative storage OID",
+   "oid": ".1.3.6.1.4.1.99999.1.3.1.0",
+   "warning_value": "20",
+   "critical_value": "50",
+   "warning_comparison": ">",
+   "critical_comparison": ">"
+  },
+  {
+   "id": 75,
+   "name": "Disk failed count",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Storage"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Storage - SNMP Appliance"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "illustrative storage OID",
+   "oid": ".1.3.6.1.4.1.99999.1.4.1.0",
+   "warning_value": "1",
+   "critical_value": "2",
+   "warning_comparison": ">",
+   "critical_comparison": ">"
+  },
+  {
+   "id": 76,
+   "name": "Controller state",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Polling"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Storage"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Storage - SNMP Appliance"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "enumerated state",
+   "oid": ".1.3.6.1.4.1.99999.1.5.1.0",
+   "warning_value": "",
+   "critical_value": "1",
+   "warning_comparison": "!=",
+   "critical_comparison": "!="
+  },
+  {
+   "id": 77,
+   "name": "HTTP - shop frontend",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H shop.example.com -u /health -w 2 -c 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "needs an HTTP monitor created first",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     2000
+    ],
+    [
+     "critical",
+     "ABOVE",
+     5000
+    ]
+   ]
+  },
+  {
+   "id": 78,
+   "name": "HTTP - API status",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H api.example.com -p 8080 -u /v1/status -e 200 -w 1 -c 3 -t 10",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "needs an HTTP monitor",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     1000
+    ],
+    [
+     "critical",
+     "ABOVE",
+     3000
+    ]
+   ]
+  },
+  {
+   "id": 79,
+   "name": "HTTP - login page (fast)",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H login.example.com -w 0.5 -c 1.5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "sub-second thresholds in seconds",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     500
+    ],
+    [
+     "critical",
+     "ABOVE",
+     1500
+    ]
+   ]
+  },
+  {
+   "id": 80,
+   "name": "HTTP - redirect follow",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H www.example.com -f follow -w 3 -c 8",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "follows redirects",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     3000
+    ],
+    [
+     "critical",
+     "ABOVE",
+     8000
+    ]
+   ]
+  },
+  {
+   "id": 81,
+   "name": "HTTP - host macro",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H $HOSTADDRESS$ -w $_HOSTRESP_W$ -c $_HOSTRESP_C$",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "Nagios custom-variable thresholds"
+  },
+  {
+   "id": 82,
+   "name": "TCP 443",
+   "plugin": {
+    "name": "check_tcp"
+   },
+   "args": "-H $HOSTADDRESS$ -p 443 -w 1 -c 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no verified Grail synthetic TCP metric"
+  },
+  {
+   "id": 83,
+   "name": "TCP 3306",
+   "plugin": {
+    "name": "check_tcp"
+   },
+   "args": "-H $HOSTADDRESS$ -p 3306",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    },
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "port listener, no thresholds"
+  },
+  {
+   "id": 84,
+   "name": "Apache workers",
+   "plugin": {
+    "name": "check_apache_status"
+   },
+   "args": "-H $HOSTADDRESS$ -w 100 -c 200",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "mod_status busy workers; extension needed"
+  },
+  {
+   "id": 85,
+   "name": "Tomcat heap",
+   "plugin": {
+    "name": "check_jmx"
+   },
+   "args": "-U service:jmx:rmi:///jndi/rmi://$HOSTADDRESS$:9999/jmxrmi -O java.lang:type=Memory -A HeapMemoryUsage -K used -w 3000000000 -c 3500000000",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "JMX; use the Dynatrace Java extension"
+  },
+  {
+   "id": 86,
+   "name": "Nginx status",
+   "plugin": {
+    "name": "check_nginx_status"
+   },
+   "args": "-H $HOSTADDRESS$ -w 500 -c 900",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - HTTP Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "stub_status"
+  },
+  {
+   "id": 87,
+   "name": "HTTPS cert expiry",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H www.example.com -S -C 30,14",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Certificates and Content"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "certificate days remaining; no static-threshold metric"
+  },
+  {
+   "id": 88,
+   "name": "HTTPS cert expiry (api)",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H api.example.com -S -C 21,7",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Certificates and Content"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "certificate days remaining"
+  },
+  {
+   "id": 89,
+   "name": "Content: welcome string",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H www.example.com -s Welcome",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Certificates and Content"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "content match; needs a synthetic assertion"
+  },
+  {
+   "id": 90,
+   "name": "Content: no error banner",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H www.example.com -s 'Service unavailable' --invert-regex",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Certificates and Content"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "negative content match"
+  },
+  {
+   "id": 91,
+   "name": "SSL cert (ssl_cert plugin)",
+   "plugin": {
+    "name": "check_ssl_cert"
+   },
+   "args": "-H www.example.com -w 30 -c 14",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Web"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Web - Certificates and Content"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "community plugin"
+  },
+  {
+   "id": 92,
+   "name": "DNS lookup",
+   "plugin": {
+    "name": "check_dns"
+   },
+   "args": "-H www.example.com -s ns1.example.com -w 1 -c 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "needs a synthetic DNS monitor"
+  },
+  {
+   "id": 93,
+   "name": "DNS lookup (ms form)",
+   "plugin": {
+    "name": "check_dns"
+   },
+   "args": "-H www.example.com -s ns2.example.com -w 1500ms -c 3000ms",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "millisecond suffix thresholds"
+  },
+  {
+   "id": 94,
+   "name": "SMTP",
+   "plugin": {
+    "name": "check_smtp"
+   },
+   "args": "-H mail.example.com -w 2 -c 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 95,
+   "name": "SSH",
+   "plugin": {
+    "name": "check_ssh"
+   },
+   "args": "-H $HOSTADDRESS$",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "service banner"
+  },
+  {
+   "id": 96,
+   "name": "FTP",
+   "plugin": {
+    "name": "check_ftp"
+   },
+   "args": "-H ftp.example.com -w 2 -c 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 97,
+   "name": "IMAP",
+   "plugin": {
+    "name": "check_imap"
+   },
+   "args": "-H mail.example.com -p 993 -S",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 98,
+   "name": "LDAP",
+   "plugin": {
+    "name": "check_ldap"
+   },
+   "args": "-H ldap.example.com -b dc=example,dc=com -w 1 -c 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 99,
+   "name": "NTP peer",
+   "plugin": {
+    "name": "check_ntp_peer"
+   },
+   "args": "-H ntp1.example.com -w 0.5 -c 1",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Network Services"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Network Services"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "no equivalent"
+  },
+  {
+   "id": 100,
+   "name": "MySQL connection",
+   "plugin": {
+    "name": "check_mysql"
+   },
+   "args": "-H $HOSTADDRESS$ -u monitor -p %MYSQL_PASSWORD%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "connectivity; credential macro"
+  },
+  {
+   "id": 101,
+   "name": "MySQL replication",
+   "plugin": {
+    "name": "check_mysql"
+   },
+   "args": "-H $HOSTADDRESS$ -u monitor -p %MYSQL_PASSWORD% -S -w 5 -c 20",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "replica lag"
+  },
+  {
+   "id": 102,
+   "name": "MySQL threads connected",
+   "plugin": {
+    "name": "check_mysql_health"
+   },
+   "args": "--mode threads-connected --warning 80 --critical 95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 103,
+   "name": "MySQL slow queries",
+   "plugin": {
+    "name": "check_mysql_health"
+   },
+   "args": "--mode slow-queries --warning 0.1 --critical 1",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 104,
+   "name": "MySQL InnoDB buffer hit ratio",
+   "plugin": {
+    "name": "check_mysql_health"
+   },
+   "args": "--mode innodb-bufferpool-hitrate --warning 99: --critical 95:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - MySQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 105,
+   "name": "PostgreSQL connection",
+   "plugin": {
+    "name": "check_pgsql"
+   },
+   "args": "-H $HOSTADDRESS$ -d postgres -w 2 -c 5",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - PostgreSQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "connectivity"
+  },
+  {
+   "id": 106,
+   "name": "PostgreSQL connections",
+   "plugin": {
+    "name": "check_postgres"
+   },
+   "args": "--action=backends -w 90% -c 95%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - PostgreSQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 107,
+   "name": "PostgreSQL replication lag",
+   "plugin": {
+    "name": "check_postgres"
+   },
+   "args": "--action=hot_standby_delay -w 1048576 -c 10485760",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - PostgreSQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 108,
+   "name": "PostgreSQL database size",
+   "plugin": {
+    "name": "check_postgres"
+   },
+   "args": "--action=database_size -w 50GB -c 80GB",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - PostgreSQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 109,
+   "name": "PostgreSQL locks",
+   "plugin": {
+    "name": "check_postgres"
+   },
+   "args": "--action=locks -w 100 -c 200",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - PostgreSQL"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 110,
+   "name": "Oracle tablespace USERS",
+   "plugin": {
+    "name": "check_oracle_health"
+   },
+   "args": "--mode tablespace-usage --name USERS --warning 90 --critical 95",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Oracle"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 111,
+   "name": "Oracle ASM diskgroup",
+   "plugin": {
+    "name": "check_oracle_health"
+   },
+   "args": "--mode asm-usage --warning 85 --critical 92",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Oracle"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 112,
+   "name": "Oracle buffer hit ratio",
+   "plugin": {
+    "name": "check_oracle_health"
+   },
+   "args": "--mode sga-data-buffer-hit-ratio --warning 98: --critical 95:",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Oracle"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "extension needed"
+  },
+  {
+   "id": 113,
+   "name": "Oracle archive log space",
+   "plugin": {
+    "name": "check_oracle_arch.sh"
+   },
+   "args": "-w 80 -c 90",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Oracle"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "in-house wrapper script"
+  },
+  {
+   "id": 114,
+   "name": "Oracle batch jobs failed",
+   "plugin": {
+    "name": "check_oracle_jobs.pl"
+   },
+   "args": "-w 1 -c 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "DB"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "DB - Oracle"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "in-house script"
+  },
+  {
+   "id": 115,
+   "name": "Opsview Agent",
+   "plugin": {
+    "name": "check_nrpe"
+   },
+   "args": "-H $HOSTADDRESS$ -c check_opsview_agent",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Opsview"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Opsview - Component Monitoring"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "do-not-migrate",
+   "_why": "agent reachability is built in"
+  },
+  {
+   "id": 116,
+   "name": "Opsview Master load",
+   "plugin": {
+    "name": "check_load"
+   },
+   "args": "-w 4,3,2 -c 8,6,4",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Opsview"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Opsview - Component Monitoring"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted",
+   "_why": "standard load on the master",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     4
+    ],
+    [
+     "warning",
+     "ABOVE",
+     3
+    ],
+    [
+     "warning",
+     "ABOVE",
+     2
+    ],
+    [
+     "critical",
+     "ABOVE",
+     8
+    ],
+    [
+     "critical",
+     "ABOVE",
+     6
+    ],
+    [
+     "critical",
+     "ABOVE",
+     4
+    ]
+   ]
+  },
+  {
+   "id": 117,
+   "name": "Opsview Result Queue",
+   "plugin": {
+    "name": "check_opsview_results_queue"
+   },
+   "args": "-w 100 -c 500",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Opsview"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Opsview - Component Monitoring"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "Opsview-specific"
+  },
+  {
+   "id": 118,
+   "name": "Opsview Slave Status",
+   "plugin": {
+    "name": "check_opsview_slave_status"
+   },
+   "args": "-w 1 -c 2",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Opsview"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Opsview - Component Monitoring"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "Opsview-specific"
+  },
+  {
+   "id": 119,
+   "name": "Opsview Rest API",
+   "plugin": {
+    "name": "check_http"
+   },
+   "args": "-H $HOSTADDRESS$ -S -u /rest -w 3 -c 6",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Opsview"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Opsview - Component Monitoring"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "converted-needs-review",
+   "_why": "HTTP RTT",
+   "_expected_thresholds": [
+    [
+     "warning",
+     "ABOVE",
+     3000
+    ],
+    [
+     "critical",
+     "ABOVE",
+     6000
+    ]
+   ]
+  },
+  {
+   "id": 120,
+   "name": "Order queue depth",
+   "plugin": {
+    "name": "check_orders_queue"
+   },
+   "args": "-w 100 -c 500",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Application"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Application - Business Scripts"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "business logic script"
+  },
+  {
+   "id": 121,
+   "name": "Batch job freshness",
+   "plugin": {
+    "name": "check_batch_age.py"
+   },
+   "args": "--warn 3600 --crit 7200",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Application"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Application - Business Scripts"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "business logic script"
+  },
+  {
+   "id": 122,
+   "name": "Payment gateway latency",
+   "plugin": {
+    "name": "check_pay_gw.pl"
+   },
+   "args": "-w 1.5 -c 3",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Application"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Application - Business Scripts"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "business logic script"
+  },
+  {
+   "id": 123,
+   "name": "Report generation exit",
+   "plugin": {
+    "name": "run_report_check.sh"
+   },
+   "args": "",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Application"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Application - Business Scripts"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "exit-code only script"
+  },
+  {
+   "id": 124,
+   "name": "ETL row count delta",
+   "plugin": {
+    "name": "check_etl_rows"
+   },
+   "args": "-w 5% -c 15%",
+   "checktype": {
+    "name": "Active Plugin"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "Application"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "Application - Business Scripts"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "business logic script"
+  },
+  {
+   "id": 125,
+   "name": "Nightly backup completed",
+   "args": "",
+   "checktype": {
+    "name": "Passive"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "SNMP"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "SNMP - Traps and Passive"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "passive, pushed by backup job"
+  },
+  {
+   "id": 126,
+   "name": "Cron heartbeat",
+   "args": "",
+   "checktype": {
+    "name": "Passive"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "SNMP"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "SNMP - Traps and Passive"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "passive heartbeat"
+  },
+  {
+   "id": 127,
+   "name": "linkDown trap",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Trap"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "SNMP"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "SNMP - Traps and Passive"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "SNMP trap"
+  },
+  {
+   "id": 128,
+   "name": "coldStart trap",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Trap"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "SNMP"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "SNMP - Traps and Passive"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "SNMP trap"
+  },
+  {
+   "id": 129,
+   "name": "authenticationFailure trap",
+   "args": "",
+   "checktype": {
+    "name": "SNMP Trap"
+   },
+   "check_attempts": 3,
+   "check_interval": 300,
+   "servicegroup": {
+    "name": "SNMP"
+   },
+   "check_period": {
+    "name": "24x7"
+   },
+   "hosttemplates": [
+    {
+     "name": "SNMP - Traps and Passive"
+    }
+   ],
+   "event_handler": "",
+   "description": "",
+   "_expected": "manual",
+   "_why": "SNMP trap"
+  }
+ ],
+ "summary": {
+  "rows": 129,
+  "allrows": 129,
+  "totalpages": 1
+ }
+}

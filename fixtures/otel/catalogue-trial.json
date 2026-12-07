@@ -1,0 +1,4413 @@
+[
+ {
+  "metric.key": "cass_jvm_heap",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "cass_jvm_heap_max",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_cpu_usage_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "container",
+   "container_name",
+   "dt.metrics.source",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "systemd_service_name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_fs_limit_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "device",
+   "dt.metrics.source",
+   "id",
+   "kubernetes_io_hostname",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_fs_usage_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "device",
+   "dt.metrics.source",
+   "id",
+   "kubernetes_io_hostname",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_memory_rss",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_memory_working_set_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "container_name",
+   "dt.metrics.source",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "systemd_service_name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_network_receive_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "container_name",
+   "dt.metrics.source",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "pod_name",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_network_transmit_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "container_name",
+   "dt.metrics.source",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_spec_cpu_quota",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "container_spec_memory_limit_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "http_server_requests_seconds_count",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "status",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "http_server_requests_seconds_max",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "status",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "http_server_requests_seconds_sum",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "status",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jetty_threads_busy",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jetty_threads_config_max",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jetty_threads_current",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_buffer_count_buffers",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_buffer_memory_used_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_buffer_total_capacity_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_classes_loaded_classes",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_gc_memory_allocated_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_gc_memory_promoted_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_gc_pause_seconds_count",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_gc_pause_seconds_max",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_gc_pause_seconds_sum",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_memory_committed_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "area",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_memory_max_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "area",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_memory_used_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "area",
+   "dt.metrics.source",
+   "id",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_threads_daemon_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_threads_live_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_threads_peak_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "jvm_threads_states_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_configmap_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_node_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_node_spec_taint",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "key",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_node_status_allocatable",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "resource",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "unit",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_node_status_condition",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "status",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_container_info",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_container_resource_limits",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "resource",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "unit",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_container_resource_requests",
+  "type": "gauge",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "resource",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "unit",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_container_status_restarts_total",
+  "type": "counter",
+  "dimensions": [
+   "container",
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_created",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_info",
+  "type": "gauge",
+  "dimensions": [
+   "created_by_kind",
+   "dt.metrics.source",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "pod",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_pod_spec_volumes_persistentvolumeclaims_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "persistentvolumeclaim",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_secret_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kube_service_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kubelet_volume_stats_available_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "kubelet_volume_stats_used_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "namespace",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "persistentvolumeclaim",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "logback_events_total",
+  "type": "counter",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "machine_cpu_cores",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "kubernetes_io_hostname",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "machine_memory_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "kubernetes_io_hostname",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_arp_entries",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_boot_time_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_context_switches_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cooling_device_cur_state",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cooling_device_max_state",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_core_throttles_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "package",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_guest_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_scaling_frequency_hertz",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_scaling_frequency_max_hertz",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_scaling_frequency_min_hertz",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_cpu_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "cpu",
+   "dt.metrics.source",
+   "mode",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_discard_time_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_discarded_sectors_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_discards_completed_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_discards_merged_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_flush_requests_time_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_flush_requests_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_io_now",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_io_time_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_io_time_weighted_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_read_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_read_time_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_reads_completed_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_reads_merged_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_write_time_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_writes_completed_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_writes_merged_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_disk_written_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_edac_correctable_errors_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_edac_uncorrectable_errors_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_entropy_available_bits",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_entropy_pool_size_bits",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filefd_allocated",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filefd_maximum",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_avail_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_device_error",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_files",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_files_free",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "mountpoint",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_free_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_readonly",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "fstype",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_filesystem_size_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_forks_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_chip_names",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_fan_min_rpm",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_fan_rpm",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_temp_celsius",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_temp_crit_alarm_celsius",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_temp_crit_celsius",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_temp_crit_hyst_celsius",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_hwmon_temp_max_celsius",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_interrupts_total",
+  "type": "counter",
+  "dimensions": [
+   "cpu",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_intr_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_kernel_hung_tasks_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_load1",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_load15",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_load5",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Active_anon_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Active_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Active_file_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_AnonHugePages_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_AnonPages_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Buffers_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Cached_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_CommitLimit_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Committed_AS_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_DirectMap1G_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_DirectMap2M_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_DirectMap4k_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Dirty_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_HardwareCorrupted_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_HugePages_Free",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_HugePages_Rsvd",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_HugePages_Surp",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_HugePages_Total",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Hugepagesize_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Inactive_anon_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Inactive_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Inactive_file_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_KernelStack_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Mapped_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_MemAvailable_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_MemFree_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_MemTotal_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Mlocked_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_NFS_Unstable_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_PageTables_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Percpu_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_SReclaimable_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_SUnreclaim_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_ShmemHugePages_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_ShmemPmdMapped_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Shmem_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Slab_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_SwapCached_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_SwapFree_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_SwapTotal_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Unevictable_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_VmallocChunk_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_VmallocTotal_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_VmallocUsed_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_WritebackTmp_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Writeback_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Zswap_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_memory_Zswapped_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp6_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp6_InMsgs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp6_OutMsgs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp_InMsgs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Icmp_OutMsgs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Ip6_InOctets",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Ip6_OutOctets",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_IpExt_InOctets",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_IpExt_OutOctets",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_ListenDrops",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_ListenOverflows",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_SyncookiesFailed",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_SyncookiesRecv",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_SyncookiesSent",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_TCPOFOQueue",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_TCPRcvQDrop",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_TCPSynRetrans",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_TcpExt_TCPTimeouts",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_ActiveOpens",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_CurrEstab",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_InErrs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_InSegs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_OutRsts",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_OutSegs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_PassiveOpens",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Tcp_RetransSegs",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_InDatagrams",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_NoPorts",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_OutDatagrams",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_RcvbufErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp6_SndbufErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_UdpLite6_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_UdpLite_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_InDatagrams",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_InErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_NoPorts",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_OutDatagrams",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_RcvbufErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_netstat_Udp_SndbufErrors",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_carrier",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_carrier_down_changes_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_mtu_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_compressed_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_drop_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_errs_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_fifo_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_frame_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_multicast_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_nohandler_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_receive_packets_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_speed_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_bytes_total",
+  "type": "counter",
+  "dimensions": [
+   "device",
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_carrier_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_colls_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_compressed_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_drop_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_errs_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_fifo_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_network_transmit_packets_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_nf_conntrack_entries",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_nf_conntrack_entries_limit",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_power_supply_online",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_power_supply_present",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_cpu_waiting_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_io_stalled_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_io_waiting_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_irq_stalled_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_memory_stalled_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_pressure_memory_waiting_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_processes_max_processes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_processes_max_threads",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_processes_pids",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_processes_state",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_processes_threads",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_procs_blocked",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_procs_running",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_schedstat_running_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_schedstat_timeslices_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_schedstat_waiting_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_scrape_collector_duration_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_scrape_collector_success",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_FRAG6_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_FRAG_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_FRAG_memory",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_RAW6_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_RAW_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP6_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_alloc",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_mem",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_mem_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_orphan",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_TCP_tw",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDP6_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDPLITE6_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDPLITE_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDP_inuse",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDP_mem",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_UDP_mem_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_sockstat_sockets_used",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_softnet_dropped_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_softnet_flow_limit_count_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_softnet_processed_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_softnet_received_rps_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_softnet_times_squeezed_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_systemd_socket_accepted_connections_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_systemd_socket_current_connections",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_systemd_socket_refused_connections_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_systemd_units",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "state",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_tcp_connection_states",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "state",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_textfile_scrape_error",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_time_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_estimated_error_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_frequency_adjustment_ratio",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_loop_time_constant",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_maxerror_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_offset_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_sync_status",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_tai_offset_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_timex_tick_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_udp_queues",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "ip",
+   "otel.scope.name",
+   "otel.scope.version",
+   "queue",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_uname_info",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "origin_prometheus",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_oom_kill",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pgfault",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pgmajfault",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pgpgin",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pgpgout",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pswpin",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "node_vmstat_pswpout",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_dns_lookup_time_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_duration_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_http_duration_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_http_ssl",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_http_status_code",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_http_version",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_ssl_earliest_cert_expiry",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "probe_success",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_cpu_seconds_total",
+  "type": "counter",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_cpu_usage",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_files_max_files",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_files_open_files",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_max_fds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_memory_rss_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_memory_swap_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_memory_vss_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_open_fds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_resident_memory_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_start_time_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_uptime_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_virtual_memory_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "process_virtual_memory_max_bytes",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "scrape_duration_seconds",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "scrape_samples_post_metric_relabeling",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "scrape_samples_scraped",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "scrape_series_added",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "system_cpu_count",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "system_cpu_usage",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "system_load_average_1m",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "tomcat_threads_busy_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "tomcat_threads_config_max_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "tomcat_threads_current_threads",
+  "type": "gauge",
+  "dimensions": [
+   "application",
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ },
+ {
+  "metric.key": "up",
+  "type": "gauge",
+  "dimensions": [
+   "dt.metrics.source",
+   "otel.scope.name",
+   "otel.scope.version",
+   "server.port",
+   "service.instance.id",
+   "service.name",
+   "url.scheme"
+  ]
+ }
+]

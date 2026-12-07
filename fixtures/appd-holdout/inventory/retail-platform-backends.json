@@ -1,0 +1,57 @@
+[
+ {
+  "id": 4101,
+  "name": "ORDERS-Postgres",
+  "exitPointType": "JDBC",
+  "tierId": 0,
+  "applicationComponentNodeId": 0,
+  "properties": [
+   {
+    "name": "HOST",
+    "value": "pg-orders.prod.example.internal"
+   },
+   {
+    "name": "PORT",
+    "value": "5432"
+   },
+   {
+    "name": "VENDOR",
+    "value": "POSTGRESQL"
+   },
+   {
+    "name": "DATABASE",
+    "value": "ORDERS"
+   }
+  ]
+ },
+ {
+  "id": 4102,
+  "name": "billing-svc.internal:8443",
+  "exitPointType": "HTTP",
+  "tierId": 0,
+  "applicationComponentNodeId": 0,
+  "properties": [
+   {
+    "name": "HOST",
+    "value": "billing-svc.internal"
+   },
+   {
+    "name": "PORT",
+    "value": "8443"
+   }
+  ]
+ },
+ {
+  "id": 4103,
+  "name": "RabbitMQ-order-events",
+  "exitPointType": "JMS",
+  "tierId": 0,
+  "applicationComponentNodeId": 0,
+  "properties": [
+   {
+    "name": "DESTINATION",
+    "value": "order-events"
+   }
+  ]
+ }
+]

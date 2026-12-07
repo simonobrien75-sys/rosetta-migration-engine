@@ -1,0 +1,604 @@
+{
+  "application": "ecommerce",
+  "_fixture_note": "Synthetic. Shapes follow the Splunk AppDynamics Health Rule API 26.9 (GET /controller/alerting/rest/v1/applications/{id}/health-rules/{hrId}). '_expected' on each rule is the disposition from docs/appd-workstream.md section 3 (decision table) and is meant for test assertions. AppD ignores unknown keys, but strip '_expected' before importing anywhere.",
+  "healthRules": [
+    {
+      "id": 201,
+      "name": "Business Transaction response time is much higher than normal",
+      "_expected": {"rule": "D-BT-BASELINE-DEFAULT", "disposition": "covered_by_builtin", "analyzer": null},
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "BUSINESS_TRANSACTION_PERFORMANCE",
+        "affectedBusinessTransactions": {"businessTransactionScope": "ALL_BUSINESS_TRANSACTIONS"}
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Average Response Time (ms) Baseline Condition", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "BASELINE_TYPE", "baselineCondition": "GREATER_THAN_BASELINE",
+                                     "baselineName": "Default Baseline", "baselineUnit": "STANDARD_DEVIATIONS", "compareValue": 3}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            },
+            {
+              "name": "Calls per Minute Condition", "shortName": "B", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Calls per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 50}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Average Response Time (ms) Baseline Condition", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "BASELINE_TYPE", "baselineCondition": "GREATER_THAN_BASELINE",
+                                     "baselineName": "Default Baseline", "baselineUnit": "STANDARD_DEVIATIONS", "compareValue": 2}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            },
+            {
+              "name": "Calls per Minute Condition", "shortName": "B", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Calls per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 100}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 202,
+      "name": "Business Transaction error rate is much higher than normal",
+      "_expected": {"rule": "D-BT-BASELINE-DEFAULT", "disposition": "covered_by_builtin", "analyzer": null},
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "BUSINESS_TRANSACTION_PERFORMANCE",
+        "affectedBusinessTransactions": {"businessTransactionScope": "ALL_BUSINESS_TRANSACTIONS"}
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Errors per Minute Baseline Condition", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Errors per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "BASELINE_TYPE", "baselineCondition": "GREATER_THAN_BASELINE",
+                                     "baselineName": "Default Baseline", "baselineUnit": "STANDARD_DEVIATIONS", "compareValue": 3}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            },
+            {
+              "name": "Errors per Minute Condition", "shortName": "B", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Errors per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 10}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 203,
+      "name": "Checkout and payment BTs slow",
+      "_expected": {"rule": "D-BT-STATIC", "disposition": "static", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 2000000, "warning": 1200000},
+                    "scope": "endpoint.name in entity map rows for BT 'Checkout', 'Payment Authorize'"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 10,
+      "waitTimeAfterViolation": 10,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "BUSINESS_TRANSACTION_PERFORMANCE",
+        "affectedBusinessTransactions": {
+          "businessTransactionScope": "SPECIFIC_BUSINESS_TRANSACTIONS",
+          "businessTransactions": ["Checkout", "Payment Authorize"]
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "ART above 2s", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 2000}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "ART above 1.2s", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 1200}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 204,
+      "name": "Cart API p95 latency",
+      "_expected": {"rule": "D-BT-STATIC", "disposition": "static", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 800000}, "aggregation": "percentile 95",
+                    "scope": "endpoint.name startsWith '/api/cart' (pattern scope -> DQL startsWith)"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 5,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "BUSINESS_TRANSACTION_PERFORMANCE",
+        "affectedBusinessTransactions": {
+          "businessTransactionScope": "BUSINESS_TRANSACTIONS_MATCHING_PATTERN",
+          "patternMatcher": {"matchTo": "STARTS_WITH", "matchValue": "/api/cart", "shouldNot": false}
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "p95 above 800ms", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "95th Percentile Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 800}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 205,
+      "name": "Payment tier load drop vs weekly pattern",
+      "_expected": {"rule": "D-TIER-BASELINE-TREND", "disposition": "seasonal", "analyzer": "SeasonalBaseline",
+                    "alertCondition": "BELOW", "split": "dt.entity.service (ANY_NODE degraded to per-service, see 3.4)",
+                    "review": "PERCENTAGE baseline unit has no exact tolerance equivalent"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 15,
+      "waitTimeAfterViolation": 15,
+      "scheduleName": "Business Hours",
+      "affects": {
+        "affectedEntityType": "TIER_NODE_TRANSACTION_PERFORMANCE",
+        "affectedEntities": {
+          "tierOrNode": "TIER_AFFECTED_ENTITIES",
+          "affectedTiers": {"affectedTierScope": "SPECIFIC_TIERS", "tiers": ["Payment"]}
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Calls per minute 50% below weekly baseline", "shortName": "A", "evaluateToTrueOnNoData": true,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Calls per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "BASELINE_TYPE", "baselineCondition": "LESS_THAN_BASELINE",
+                                     "baselineName": "Weekly Trend - Last 90 days", "baselineUnit": "PERCENTAGE", "compareValue": 50}
+              },
+              "evalMatchingCriteria": {"matchType": "ANY_NODE", "value": null},
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 206,
+      "name": "JVM Heap utilization is too high",
+      "_expected": {"rule": "D-NODE-HW-STATIC", "disposition": "static", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 90, "warning": 80}, "split": "dt.entity.process_group_instance",
+                    "review": "heap % is derived ((total-free)/max), approximate; schedule 'Business Hours' not enforced"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Business Hours",
+      "affects": {
+        "affectedEntityType": "TIER_NODE_HARDWARE",
+        "affectedEntities": {
+          "tierOrNode": "NODE_AFFECTED_ENTITIES",
+          "typeofNode": "JAVA_NODES",
+          "affectedNodes": {"affectedNodeScope": "NODES_OF_SPECIFIC_TIERS", "specificTiers": ["Checkout", "Inventory"]}
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Heap used above 90%", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "JVM|Memory:Heap|Used %",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 90}
+              },
+              "evalMatchingCriteria": {"matchType": "ANY_NODE", "value": null},
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "Heap used above 80%", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "JVM|Memory:Heap|Used %",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 80}
+              },
+              "evalMatchingCriteria": {"matchType": "ANY_NODE", "value": null},
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 207,
+      "name": "JVM Garbage Collection Time is too high",
+      "_expected": {"rule": "D-NODE-HW-STATIC", "disposition": "static_review", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 30000}, "split": "dt.entity.process_group_instance",
+                    "review": "PERCENTAGE_NODES 50 cannot be expressed per-detector; GC Grail unit UNVERIFIED"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 30,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "TIER_NODE_HARDWARE",
+        "affectedEntities": {
+          "tierOrNode": "NODE_AFFECTED_ENTITIES",
+          "typeofNode": "JAVA_NODES",
+          "affectedNodes": {"affectedNodeScope": "ALL_NODES"}
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ALL",
+          "conditions": [
+            {
+              "name": "GC time per min above 30s", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "JVM|Garbage Collection|GC Time Spent Per Min (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 30000}
+              },
+              "evalMatchingCriteria": {"matchType": "PERCENTAGE_NODES", "value": 50},
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 208,
+      "name": "Application error percentage above 5%",
+      "_expected": {"rule": "D-EXPR-RATIO", "disposition": "static", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 5},
+                    "dql_shape": "timeseries {f = sum(dt.service.request.failure_count), c = sum(dt.service.request.count)}, filter: <app services> | fieldsAdd value = 100 * f[] / c[]"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 15,
+      "waitTimeAfterViolation": 15,
+      "scheduleName": "Always",
+      "affects": {"affectedEntityType": "OVERALL_APPLICATION_PERFORMANCE"},
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Error % above 5", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "METRIC_EXPRESSION",
+                "metricExpression": "({errors} / {calls}) * 100",
+                "metricExpressionVariables": [
+                  {"variableName": "errors", "metricAggregateFunction": "SUM", "metricPath": "Overall Application Performance|Errors per Minute"},
+                  {"variableName": "calls", "metricAggregateFunction": "SUM", "metricPath": "Overall Application Performance|Calls per Minute"}
+                ],
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 5}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 209,
+      "name": "NullPointerException spike in Checkout",
+      "_expected": {"rule": "D-ERRORS-SPECIFIC", "disposition": "manual", "analyzer": null,
+                    "review": "AppD error definitions (exception class) differ from DT failure detection; rebuild from span exception events"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 10,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "ERRORS",
+        "affectedErrors": {
+          "errorScope": "SPECIFIC_ERRORS",
+          "errors": ["NullPointerException : java.lang.NullPointerException"],
+          "tiers": ["Checkout"]
+        }
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "NPE per minute above 20", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Errors per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 20}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 210,
+      "name": "Orders DB backend slow",
+      "_expected": {"rule": "D-BACKEND-STATIC", "disposition": "static_review", "analyzer": "StaticThreshold",
+                    "thresholds_dt": {"critical": 500000},
+                    "review": "backend -> DT database service via entity map; DB call time from spans if no database service"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 10,
+      "waitTimeAfterViolation": 10,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "BACKENDS",
+        "affectedBackends": {"backendScope": "SPECIFIC_BACKENDS", "backends": ["ORDERSDB-Oracle DB-oracle-db01.prod.example.internal"]}
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Backend ART above 500ms", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 500}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 211,
+      "name": "OrdersDS connection pool near exhaustion",
+      "_expected": {"rule": "D-JMX", "disposition": "manual", "analyzer": null,
+                    "review": "JMX metric needs a DT JMX extension/custom metric; map via appd-metric-map override then StaticThreshold"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 5,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "JMX",
+        "jmxOrNode": "JMX_INSTANCE_NAME",
+        "metricPath": "JMX|JDBC Connection Pools",
+        "affectedJmxInstanceNames": {"affectedJmxInstanceScope": "SPECIFIC_JMX_INSTANCE", "jmxInstance": ["OrdersDS"]}
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Active connections above 45", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "MAXIMUM",
+                "metricPath": "Active Connections",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 45}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 212,
+      "name": "Checkout queue depth (custom metric)",
+      "_expected": {"rule": "D-CUSTOM-METRIC", "disposition": "manual", "analyzer": null,
+                    "review": "custom metric path has no DT equivalent until re-ingested; once an override row exists -> StaticThreshold"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 5,
+      "waitTimeAfterViolation": 5,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "CUSTOM",
+        "entityScope": "SPECIFIC_ENTITY_PERFORMANCE",
+        "entityType": "NODE",
+        "affectedEntityName": "checkout-node-01"
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Queue depth above 1000", "shortName": "A", "evaluateToTrueOnNoData": true,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Application Infrastructure Performance|Checkout|Custom Metrics|Queue|Depth",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 1000}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Queue depth above 500", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Application Infrastructure Performance|Checkout|Custom Metrics|Queue|Depth",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 500}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 213,
+      "name": "Web servers disk almost full",
+      "_expected": {"rule": "D-SERVER-BUILTIN", "disposition": "covered_by_builtin", "analyzer": null,
+                    "review": "DT built-in low-disk detection; tune threshold there (90% used = 10% free)"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 10,
+      "waitTimeAfterViolation": 30,
+      "scheduleName": "Always",
+      "affects": {
+        "affectedEntityType": "SERVERS_IN_APPLICATION",
+        "affectedServers": {"serversScope": "ALL_SERVERS_IN_SPECIFIC_TIERS", "specificTiers": ["Web"]}
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "Root volume above 90%", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "Hardware Resources|Volumes|/|Used (%)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 90}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 214,
+      "name": "Inventory service endpoints abnormal (night batch window)",
+      "_expected": {"rule": "D-SE-BASELINE-CUSTOM", "disposition": "adaptive_review", "analyzer": "AutoAdaptive",
+                    "review": "CUSTOM condition expression 'A AND (B OR C)' -> combined DQL; NOT_WITHIN_BASELINE needs OUTSIDE (UNVERIFIED) or 2 detectors; schedule 'Weeknights: 11pm-6am, Mon-Fri' not enforceable on detector; rule is disabled"},
+      "enabled": false,
+      "useDataFromLastNMinutes": 10,
+      "waitTimeAfterViolation": 10,
+      "scheduleName": "Weeknights: 11pm-6am, Mon-Fri",
+      "affects": {
+        "affectedEntityType": "SERVICE_ENDPOINTS",
+        "serviceEndpointScope": "SERVICE_ENDPOINTS_IN_SPECIFIC_TIERS",
+        "specificTiers": ["Inventory"]
+      },
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "CUSTOM",
+          "conditionExpression": "A AND (B OR C)",
+          "conditions": [
+            {
+              "name": "Calls above 20/min", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE", "metricPath": "Calls per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 20}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            },
+            {
+              "name": "ART outside 2 SD of daily baseline", "shortName": "B", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE", "metricPath": "Average Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "BASELINE_TYPE", "baselineCondition": "NOT_WITHIN_BASELINE",
+                                     "baselineName": "Daily Trend - Last 30 days", "baselineUnit": "STANDARD_DEVIATIONS", "compareValue": 2}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            },
+            {
+              "name": "Errors above 5/min", "shortName": "C", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE", "metricPath": "Errors per Minute",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 5}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    },
+    {
+      "id": 215,
+      "name": "Storefront page load too slow",
+      "_expected": {"rule": "D-EUM", "disposition": "manual", "analyzer": null,
+                    "review": "EUM -> Dynatrace RUM is a separate onboarding; RUM Grail metric names UNVERIFIED"},
+      "enabled": true,
+      "useDataFromLastNMinutes": 15,
+      "waitTimeAfterViolation": 15,
+      "scheduleName": "Always",
+      "affects": {"affectedEntityType": "EUM_BROWSER_APPS"},
+      "evalCriterias": {
+        "criticalCriteria": {
+          "conditionAggregationType": "ANY",
+          "conditions": [
+            {
+              "name": "End user response time above 4s", "shortName": "A", "evaluateToTrueOnNoData": false,
+              "evalDetail": {
+                "evalDetailType": "SINGLE_METRIC", "metricAggregateFunction": "VALUE",
+                "metricPath": "End User Experience|App|End User Response Time (ms)",
+                "metricEvalDetail": {"metricEvalDetailType": "SPECIFIC_TYPE", "compareCondition": "GREATER_THAN_SPECIFIC_VALUE", "compareValue": 4000}
+              },
+              "triggerEnabled": false, "minimumTriggers": 0
+            }
+          ]
+        },
+        "warningCriteria": null
+      }
+    }
+  ]
+}

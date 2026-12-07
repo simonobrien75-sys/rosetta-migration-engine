@@ -1,0 +1,4 @@
+metric_pattern,type,notes
+go_gc_duration_seconds,summary,Go client_golang exposes this as a summary (quantile label); Dynatrace does not ingest summaries (O17)
+process_start_time_seconds,gauge,Unix timestamp gauge despite the _seconds unit word
+process_cpu_seconds_total,counter,Explicit; also matched by the _total convention

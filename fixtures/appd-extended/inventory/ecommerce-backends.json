@@ -1,0 +1,8 @@
+[
+  {"id": 4001, "name": "ORDERSDB-Oracle DB-oracle-db01.prod.example.internal", "exitPointType": "JDBC", "tierId": 0, "applicationComponentNodeId": 0,
+   "properties": [{"name": "HOST", "value": "oracle-db01.prod.example.internal"}, {"name": "PORT", "value": "1521"}, {"name": "VENDOR", "value": "ORACLE"}, {"name": "DATABASE", "value": "ORDERSDB"}]},
+  {"id": 4002, "name": "payments.example.com:443", "exitPointType": "HTTP", "tierId": 0, "applicationComponentNodeId": 0,
+   "properties": [{"name": "HOST", "value": "payments.example.com"}, {"name": "PORT", "value": "443"}]},
+  {"id": 4003, "name": "Active MQ-orders.queue", "exitPointType": "JMS", "tierId": 0, "applicationComponentNodeId": 0,
+   "properties": [{"name": "DESTINATION", "value": "orders.queue"}, {"name": "VENDOR", "value": "Active MQ"}]}
+]

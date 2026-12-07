@@ -1,0 +1,14 @@
+appd_application,appd_kind,appd_tier,appd_name,dt_entity_type,dt_entity_id,dt_entity_name,dt_endpoint,dql_filter,confidence,score,method,status,owner,notes
+ecommerce,application,,ecommerce,tag,,appd.application:ecommerce,,,manual,1.00,manual,approved,team-shop,app scope = services tagged appd.application:ecommerce (tag applied via host group / DT_TAGS / auto-tag rule)
+ecommerce,tier,Web,Web,dt.entity.service,SERVICE-00000000000000C1,web-frontend,,dt.entity.service == "SERVICE-00000000000000C1",medium,0.74,host+pg,suggested,team-shop,name tokens differ; host evidence
+ecommerce,tier,Checkout,Checkout,dt.entity.service,SERVICE-00000000000000C2,CheckoutService,,dt.entity.service == "SERVICE-00000000000000C2",high,0.93,name+host,approved,team-shop,
+ecommerce,tier,Payment,Payment,dt.entity.service,SERVICE-00000000000000C3,PaymentService,,dt.entity.service == "SERVICE-00000000000000C3",medium,0.71,name+host,suggested,team-pay,ambiguous with SERVICE-00000000000000C4
+ecommerce,tier,Payment,Payment,dt.entity.process_group,PROCESS_GROUP-00000000000000A3,JBoss payment,,dt.entity.process_group == "PROCESS_GROUP-00000000000000A3",high,0.90,host+tech,approved,team-pay,used by TIER_NODE_HARDWARE rules
+ecommerce,tier,Inventory,Inventory,dt.entity.service,SERVICE-00000000000000C5,Inventory.Api,,dt.entity.service == "SERVICE-00000000000000C5",high,0.91,name+host,approved,team-stock,
+ecommerce,tier,Legacy-Batch,Legacy-Batch,,,,,,none,0.00,,unmapped,team-shop,host not monitored by OneAgent
+ecommerce,node,Checkout,checkout-node-01,dt.entity.process_group_instance,PROCESS_GROUP_INSTANCE-0000000000000B03,checkout-service,,dt.entity.process_group_instance == "PROCESS_GROUP_INSTANCE-0000000000000B03",high,0.97,host+ip+pg,approved,team-shop,
+ecommerce,node,Checkout,checkout-node-01,dt.entity.host,HOST-0000000000000503,app01,,dt.entity.host == "HOST-0000000000000503",high,0.97,host+ip,approved,team-shop,for Hardware Resources paths
+ecommerce,bt,Checkout,Checkout,endpoint,SERVICE-00000000000000C2,CheckoutService,POST /shop/checkout,"dt.entity.service == ""SERVICE-00000000000000C2"" and endpoint.name == ""POST /shop/checkout""",medium,0.78,internalName-path,suggested,team-shop,
+ecommerce,bt,Web,/api/cart/add,endpoint,SERVICE-00000000000000C1,web-frontend,POST /api/cart/add,"dt.entity.service == ""SERVICE-00000000000000C1"" and endpoint.name == ""POST /api/cart/add""",high,0.95,path-exact,approved,team-shop,
+ecommerce,bt,Web,_APPDYNAMICS_DEFAULT_TX_,,,,,,skip,0.00,rule,skip,,AppD catch-all
+ecommerce,backend,,ORDERSDB-Oracle DB-oracle-db01.prod.example.internal,dt.entity.service,SERVICE-00000000000000C6,ORDERSDB,,dt.entity.service == "SERVICE-00000000000000C6",high,0.92,db-props,approved,team-dba,

@@ -1,0 +1,146 @@
+[
+ {
+  "id": 1100,
+  "name": "gateway-node-01",
+  "type": "Other",
+  "tierId": 101,
+  "tierName": "Gateway",
+  "machineId": 600,
+  "machineName": "gw01.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.1.11"
+   ]
+  }
+ },
+ {
+  "id": 1101,
+  "name": "gateway-node-02",
+  "type": "Other",
+  "tierId": 101,
+  "tierName": "Gateway",
+  "machineId": 601,
+  "machineName": "gw02.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.1.12"
+   ]
+  }
+ },
+ {
+  "id": 1102,
+  "name": "orders-node-01",
+  "type": "Other",
+  "tierId": 102,
+  "tierName": "Orders",
+  "machineId": 602,
+  "machineName": "ord01.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.2.21"
+   ]
+  }
+ },
+ {
+  "id": 1103,
+  "name": "orders-node-02",
+  "type": "Other",
+  "tierId": 102,
+  "tierName": "Orders",
+  "machineId": 603,
+  "machineName": "ord02.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.2.22"
+   ]
+  }
+ },
+ {
+  "id": 1104,
+  "name": "catalog-node-01",
+  "type": "Other",
+  "tierId": 103,
+  "tierName": "Catalog",
+  "machineId": 604,
+  "machineName": "cat01.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.3.31"
+   ]
+  }
+ },
+ {
+  "id": 1105,
+  "name": "billing-node-01",
+  "type": "Other",
+  "tierId": 104,
+  "tierName": "Billing",
+  "machineId": 605,
+  "machineName": "bill01.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.4.41"
+   ]
+  }
+ },
+ {
+  "id": 1106,
+  "name": "notify-node-01",
+  "type": "Other",
+  "tierId": 105,
+  "tierName": "Notifications",
+  "machineId": 606,
+  "machineName": "NOTIFY01",
+  "machineOSType": "Windows",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "DOT_NET_APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.5.51"
+   ]
+  }
+ },
+ {
+  "id": 1107,
+  "name": "report-node-01",
+  "type": "Other",
+  "tierId": 106,
+  "tierName": "Reporting",
+  "machineId": 607,
+  "machineName": "rep01.prod.example.internal",
+  "machineOSType": "Linux",
+  "machineAgentPresent": true,
+  "appAgentPresent": true,
+  "agentType": "APP_AGENT",
+  "ipAddresses": {
+   "ipAddress": [
+    "10.1.6.61"
+   ]
+  }
+ }
+]

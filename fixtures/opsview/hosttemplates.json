@@ -1,0 +1,41 @@
+{
+  "list": [
+    {
+      "name": "OS - Linux Base",
+      "servicechecks": [
+        {
+          "name": "Load Average"
+        },
+        {
+          "name": "Disk: /"
+        },
+        {
+          "name": "Disk: /var"
+        },
+        {
+          "name": "Memory"
+        }
+      ]
+    },
+    {
+      "name": "Web - Frontend",
+      "servicechecks": [
+        {
+          "name": "HTTP - shop frontend"
+        }
+      ]
+    },
+    {
+      "name": "DB - Oracle",
+      "servicechecks": [
+        {
+          "name": "Oracle tablespace USERS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "rows": 3,
+    "allrows": 3
+  }
+}

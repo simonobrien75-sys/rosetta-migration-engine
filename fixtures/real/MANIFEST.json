@@ -1,0 +1,110 @@
+[
+  {
+    "file": "fixtures/real/grafana-holdout/argocd-14584.json",
+    "gnetId": 14584,
+    "title": "ArgoCD",
+    "sha256": "b560b6ed05cfdc8a257c19ebf388d5fbb469d2522e9bdfbde67c2f04506c1020"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/cadvisor-exporter.json",
+    "gnetId": 14282,
+    "title": "Cadvisor exporter",
+    "sha256": "81383854db7c6349792d61e483172a9509f8f86118ec09b4fccf5123f4cd881d"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/docker-system-893.json",
+    "gnetId": 893,
+    "title": "Docker and system monitoring",
+    "sha256": "9e9c67175c9d1f8ab37942bdf20ac0cfedc1acdda0fc4388df7a4b5733042b1e"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/kube-state-metrics-v2.json",
+    "gnetId": 13332,
+    "title": "kube-state-metrics-v2",
+    "sha256": "95a82155622206deea90989bacd2c8d428a843998487319848b79bad25ee71d6"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/kubernetes-apiserver-12006.json",
+    "gnetId": 12006,
+    "title": "Kubernetes apiserver",
+    "sha256": "4bc3bd47fe31641a132c6e7bbfb8dd54b48e6c15861375c62804b5bac6f751e3"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/kubernetes-cluster-6417.json",
+    "gnetId": 6417,
+    "title": "Kubernetes Cluster (Prometheus)",
+    "sha256": "3770ac1365a854714fe4b3d3758813f446863d00771c32d31b01aecf6bcce3ba"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/mysql-overview-7362.json",
+    "gnetId": 7362,
+    "title": "MySQL Overview",
+    "sha256": "1de3755d0a2e6b0b7631d4e50c656d414b008b715611b25492e2469d24d5a15d"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/postgresql-9628.json",
+    "gnetId": 9628,
+    "title": "PostgreSQL Database",
+    "sha256": "c96c310d9a7e3c7cb5f244dfe30945d73b6cd50ea7f8fa48d73970a2ebcc8512"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/prometheus-2-overview-3662.json",
+    "gnetId": 3662,
+    "title": "Prometheus 2.0 Overview",
+    "sha256": "5e8553c8bca7b719493cd2e6d9f4e55ad5b933d04d1cb638c2ff5ce450d1e653"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/rabbitmq-overview-10991.json",
+    "gnetId": 10991,
+    "title": "RabbitMQ-Overview",
+    "sha256": "d918f9956e4337417619673648bab5406685a702a229822df599ee28a0089a73"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/redis-ha-11835.json",
+    "gnetId": 11835,
+    "title": "Redis Dashboard for Prometheus Redis Exporter (helm stable/redis-ha)",
+    "sha256": "f6390b7c86d012e17a99668e13282c2af46c29107ad2f3860dc48f991530befa"
+  },
+  {
+    "file": "fixtures/real/grafana-holdout/springboot-apm-12900.json",
+    "gnetId": 12900,
+    "title": "SpringBoot APM Dashboard",
+    "sha256": "6692a633109f9ff7b0b0fdc64f712dce623a36f5e31cb06633775770a81e5624"
+  },
+  {
+    "file": "fixtures/real/grafana/blackbox-exporter-7587.json",
+    "gnetId": 7587,
+    "title": "Prometheus Blackbox Exporter",
+    "sha256": "19d8fb7494179b65d7ff4788cac1bc7fee8df83be1cf30a06b8bffb3ae892c6d"
+  },
+  {
+    "file": "fixtures/real/grafana/jvm-micrometer-4701.json",
+    "gnetId": 4701,
+    "title": "JVM (Micrometer)",
+    "sha256": "c1763f4d17b80cced8e48ca2bdc9be4c41ed5b12cc49a94952105fbf0c6e484b"
+  },
+  {
+    "file": "fixtures/real/grafana/k8s-dashboard-15661.json",
+    "gnetId": 15661,
+    "title": "K8S Dashboard",
+    "sha256": "810d0725951705254657471e7e3efb5304e0536ec87c67307e331e2d9bff6144"
+  },
+  {
+    "file": "fixtures/real/grafana/kubernetes-cluster-315.json",
+    "gnetId": 315,
+    "title": "Kubernetes cluster monitoring (via Prometheus)",
+    "sha256": "cc46aec453855e2c04f07c029e3a86070d74895fdeb743cdd33f29d4408e74ea"
+  },
+  {
+    "file": "fixtures/real/grafana/node-exporter-en-11074.json",
+    "gnetId": 11074,
+    "title": "Node Exporter Dashboard EN 20201010-StarsL.cn",
+    "sha256": "86b37f3ee3b5a9f69c53ceb99035a40af7610e84e81adc4c8a33ed2b2144df1e"
+  },
+  {
+    "file": "fixtures/real/grafana/node-exporter-full-1860.json",
+    "gnetId": 1860,
+    "title": "Node Exporter Full",
+    "sha256": "e58ddc5dc535d4c901f94da9648bc3e3d5ae7b6f78e98e185bce8b289961cea3"
+  }
+]

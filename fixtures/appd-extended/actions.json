@@ -1,0 +1,25 @@
+{
+  "application": "ecommerce",
+  "_fixture_note": "Synthetic. Shape follows the Configuration Import/Export API action export (GET /controller/actions/{application_id}): an array of action objects with actionType, name, priority, description plus type-specific keys. Addresses use the reserved example.com domain; the webhook uses a template name, never a secret.",
+  "actions": [
+    {"actionType": "EmailAction", "name": "Email payments team", "priority": 0, "description": "",
+     "toAddress": "payments-team@example.com", "subject": "AppD: payments alert", "timeZone": "Europe/London"},
+    {"actionType": "EmailAction", "name": "Email ops mailbox", "priority": 0, "description": "",
+     "toAddress": "ops@example.com", "subject": "AppD: ecommerce alert", "timeZone": "Europe/London"},
+    {"actionType": "HttpRequestAction", "name": "Page on-call (webhook)", "priority": 0, "description": "Calls the on-call webhook template",
+     "httpRequestTemplateName": "OnCall-Webhook", "customTemplateVariables": [{"key": "severity", "value": "critical"}]},
+    {"actionType": "DiagnosticSessionAction", "name": "Diagnose checkout BT", "priority": 0, "description": "",
+     "businessTransactionTemplates": [{"applicationName": "ecommerce", "entityName": "Checkout", "entityType": "BUSINESS_TRANSACTION"}],
+     "numberOfSnapshotsPerMinute": 2, "durationInMinutes": 10, "adjudicate": false, "adjudicatorEmail": ""},
+    {"actionType": "ThreadDumpAction", "name": "Thread dump checkout nodes", "priority": 0, "description": "",
+     "numberOfThreadDumps": 3, "threadDumpInterval": 500},
+    {"actionType": "JiraAction", "name": "Create Jira ticket", "priority": 0, "description": "UNVERIFIED action export key set for Jira",
+     "projectKey": "OPS", "issueType": "Incident"}
+  ],
+  "httpRequestTemplates": [
+    {"name": "OnCall-Webhook", "method": "POST", "_note": "UNVERIFIED subset of /controller/actiontemplate/httprequest export; auth intentionally omitted",
+     "rawUrl": "https://oncall.example.com/hooks/appd", "authType": "NONE",
+     "payloadTemplate": {"httpRequestActionMediaType": "application/json",
+                         "payload": "{\"summary\": \"${latestEvent.displayName}\", \"severity\": \"${severity}\"}"}}
+  ]
+}

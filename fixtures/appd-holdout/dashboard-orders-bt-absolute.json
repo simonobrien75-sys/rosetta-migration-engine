@@ -1,0 +1,273 @@
+{
+ "schemaVersion": null,
+ "dashboardFormatVersion": "4.0",
+ "name": "Orders BT Health",
+ "description": "Synthetic holdout dashboard, absolute canvas. _expected.series_mapped is pre-registered.",
+ "properties": [],
+ "templateEntityType": "APPLICATION_COMPONENT_NODE",
+ "associatedEntityTemplates": null,
+ "minutesBeforeAnchorTime": 60,
+ "refreshInterval": 120000,
+ "height": 1024,
+ "width": 1440,
+ "canvasType": "CANVAS_TYPE_ABSOLUTE",
+ "layoutType": "",
+ "warRoom": false,
+ "template": false,
+ "widgetTemplates": [
+  {
+   "widgetType": "TextWidget",
+   "title": null,
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 60,
+   "_expected": {
+    "tile": "markdown",
+    "series_mapped": []
+   },
+   "dataSeriesTemplates": null
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "Place Order calls/min",
+   "x": 0,
+   "y": 60,
+   "width": 360,
+   "height": 180,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "CPM",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "CPM",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Place Order|Calls per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "Cancel Order calls/min",
+   "x": 360,
+   "y": 60,
+   "width": 360,
+   "height": 180,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "CPM",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "CPM",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Cancel Order|Calls per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Place Order ART",
+   "x": 0,
+   "y": 240,
+   "width": 720,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Place Order|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Place vs Cancel errors",
+   "x": 720,
+   "y": 240,
+   "width": 720,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true,
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Place",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Place",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Place Order|Errors per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    },
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Cancel",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Cancel",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Cancel Order|Errors per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "GaugeWidget",
+   "title": "Charge Card p95",
+   "x": 0,
+   "y": 540,
+   "width": 360,
+   "height": 240,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "p95",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "p95",
+       "metricPath": "Business Transaction Performance|Business Transactions|Billing|Charge Card|95th Percentile Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Nightly Report runtime",
+   "x": 360,
+   "y": 540,
+   "width": 720,
+   "height": 240,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Business Transaction Performance|Business Transactions|Reporting|Nightly Report|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Unknown BT latency",
+   "x": 0,
+   "y": 780,
+   "width": 720,
+   "height": 240,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Business Transaction Performance|Business Transactions|Orders|Refund Order|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  }
+ ]
+}

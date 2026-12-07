@@ -1,0 +1,96 @@
+{
+  "schemaVersion": null,
+  "dashboardFormatVersion": "4.0",
+  "name": "JVM Tier Template",
+  "description": "Node-templated JVM dashboard on a GRID canvas. Synthetic fixture. Grid geometry is assumed to be in grid cells on a 12-column grid (UNVERIFIED; see docs/appd-workstream.md section 6.3). templateEntityType APPLICATION_COMPONENT_NODE means 'pick a node' -> Gen3 variable.",
+  "properties": [],
+  "templateEntityType": "APPLICATION_COMPONENT_NODE",
+  "associatedEntityTemplates": [
+    {"applicationName": "ecommerce", "entityType": "APPLICATION_COMPONENT_NODE", "entityName": "checkout-node-01", "scopingEntityType": "APPLICATION_COMPONENT", "scopingEntityName": "Checkout"}
+  ],
+  "minutesBeforeAnchorTime": 60,
+  "startDate": null,
+  "endDate": null,
+  "refreshInterval": 120000,
+  "backgroundColor": 16777215,
+  "color": 16777215,
+  "height": 768,
+  "width": 1024,
+  "canvasType": "CANVAS_TYPE_GRID",
+  "layoutType": "",
+  "warRoom": false,
+  "template": true,
+  "widgetTemplates": [
+    {
+      "widgetType": "TimeSeriesGraph", "title": "Heap used %", "x": 0, "y": 0, "width": 6, "height": 3,
+      "_expected": {"tile": "data", "visualization": "lineChart", "layout": {"x": 0, "y": 2, "w": 12}, "variable": "pgi", "confidence": "low"},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "Heap %",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE", "relativeMetricPath": "JVM|Memory:Heap|Used %",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|JVM|Memory:Heap|Used %"},
+           "applicationName": "ecommerce"}}
+      ]
+    },
+    {
+      "widgetType": "TimeSeriesGraph", "title": "GC time per minute", "x": 6, "y": 0, "width": 6, "height": 3,
+      "_expected": {"tile": "data", "visualization": "lineChart", "layout": {"x": 12, "y": 2, "w": 12}, "confidence": "low"},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "GC ms/min",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|JVM|Garbage Collection|GC Time Spent Per Min (ms)"},
+           "applicationName": "ecommerce"}}
+      ]
+    },
+    {
+      "widgetType": "MetricLabel", "title": "Threads", "x": 0, "y": 3, "width": 3, "height": 2,
+      "_expected": {"tile": "data", "visualization": "singleValue", "layout": {"x": 0, "y": 8, "w": 6}},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "Threads",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|JVM|Threads|Current No. of Threads"},
+           "applicationName": "ecommerce"}}
+      ]
+    },
+    {
+      "widgetType": "MetricLabel", "title": "Host CPU %", "x": 3, "y": 3, "width": 3, "height": 2,
+      "_expected": {"tile": "data", "visualization": "singleValue", "layout": {"x": 6, "y": 8, "w": 6}, "confidence": "high"},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "CPU",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|Hardware Resources|CPU|%Busy"},
+           "applicationName": "ecommerce"}}
+      ]
+    },
+    {
+      "widgetType": "GaugeWidget", "title": "Memory used %", "x": 6, "y": 3, "width": 3, "height": 2,
+      "_expected": {"tile": "data", "visualization": "gauge", "layout": {"x": 12, "y": 8, "w": 6}},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "Mem",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|Hardware Resources|Memory|Used %"},
+           "applicationName": "ecommerce"}}
+      ]
+    },
+    {
+      "widgetType": "IFrameWidget", "title": "Runbook", "x": 9, "y": 3, "width": 3, "height": 2,
+      "_expected": {"tile": "markdown", "content": "link to the URL"},
+      "url": "https://wiki.example.com/runbooks/checkout", "dataSeriesTemplates": null
+    },
+    {
+      "widgetType": "TimeSeriesGraph", "title": "Volumes used %", "x": 0, "y": 5, "width": 12, "height": 3,
+      "_expected": {"tile": "data", "visualization": "lineChart", "layout": {"x": 0, "y": 12, "w": 24}, "split": "dt.entity.disk"},
+      "dataSeriesTemplates": [
+        {"seriesType": "LINE", "metricType": "METRIC_DATA", "name": "Volumes",
+         "metricMatchCriteriaTemplate": {"entityMatchCriteria": null,
+           "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+                                        "metricPath": "Application Infrastructure Performance|Checkout|Individual Nodes|checkout-node-01|Hardware Resources|Volumes|*|Used (%)"},
+           "applicationName": "ecommerce"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "application": "ecommerce",
+  "_fixture_note": "Synthetic. Shape follows the Splunk AppDynamics Schedule API 26.9 (GET /controller/alerting/rest/v1/applications/{id}/schedules/{scheduleId}). Health rules reference these by scheduleName.",
+  "schedules": [
+    {"id": 1, "name": "Always", "description": "Default schedule", "timezone": "Europe/London",
+     "scheduleConfiguration": {"scheduleFrequency": "DAILY", "startTime": "00:00", "endTime": "23:59"}},
+    {"id": 7, "name": "Business Hours", "description": "Mon-Fri 08:00-18:00 UK", "timezone": "Europe/London",
+     "scheduleConfiguration": {"scheduleFrequency": "WEEKLY", "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+                               "startTime": "08:00", "endTime": "18:00"}},
+    {"id": 9, "name": "Weeknights: 11pm-6am, Mon-Fri", "description": "Night batch window", "timezone": "Europe/London",
+     "scheduleConfiguration": {"scheduleFrequency": "CUSTOM", "startCron": "0 23 * * 1-5", "endCron": "0 6 * * 2-6"}},
+    {"id": 12, "name": "Month-end freeze", "description": "Last Friday of the month", "timezone": "Europe/London",
+     "scheduleConfiguration": {"scheduleFrequency": "MONTHLY_SPECIFIC_DAY", "day": "FRIDAY", "occurrence": "LAST",
+                               "startTime": "00:00", "endTime": "23:59"}}
+  ]
+}

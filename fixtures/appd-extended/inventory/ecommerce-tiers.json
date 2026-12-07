@@ -1,0 +1,7 @@
+[
+  {"id": 101, "name": "Web", "type": "Application Server", "agentType": "APP_AGENT", "numberOfNodes": 2},
+  {"id": 102, "name": "Checkout", "type": "Application Server", "agentType": "APP_AGENT", "numberOfNodes": 2},
+  {"id": 103, "name": "Payment", "type": "Application Server", "agentType": "APP_AGENT", "numberOfNodes": 2},
+  {"id": 104, "name": "Inventory", "type": "Application Server", "agentType": "DOT_NET_APP_AGENT", "numberOfNodes": 1},
+  {"id": 105, "name": "Legacy-Batch", "type": "Application Server", "agentType": "APP_AGENT", "numberOfNodes": 1}
+]

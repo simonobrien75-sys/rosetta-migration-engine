@@ -1,0 +1,24 @@
+# Generated output and local tools
+out/
+raw/
+tools/
+
+# Public Grafana dashboards: fetched by scripts/fetch_real_dashboards.py, never committed
+fixtures/real/*/
+
+# Terraform state and secrets
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+backend.tf
+backend.hcl
+*.env
+.env*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

@@ -1,0 +1,4 @@
+[
+  {"id": 5, "name": "ecommerce", "description": "Online store", "accountGuid": "00000000-0000-0000-0000-000000000000"},
+  {"id": 9, "name": "payments-gateway", "description": "Shared payments platform", "accountGuid": "00000000-0000-0000-0000-000000000000"}
+]

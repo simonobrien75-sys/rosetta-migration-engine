@@ -1,0 +1,243 @@
+{
+ "_fixture_note": "Synthetic Dynatrace side for the holdout estate. IDs are fake.",
+ "hosts": [
+  {
+   "id": "HOST-0000000000000900",
+   "entity.name": "gw01.prod.example.internal",
+   "ipAddress": [
+    "10.1.1.11"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000901",
+   "entity.name": "gw02.prod.example.internal",
+   "ipAddress": [
+    "10.1.1.12"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000902",
+   "entity.name": "ord01.prod.example.internal",
+   "ipAddress": [
+    "10.1.2.21"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000903",
+   "entity.name": "ord02.prod.example.internal",
+   "ipAddress": [
+    "10.1.2.22"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000904",
+   "entity.name": "cat01.prod.example.internal",
+   "ipAddress": [
+    "10.1.3.31"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000905",
+   "entity.name": "bill01.prod.example.internal",
+   "ipAddress": [
+    "10.1.4.41"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000906",
+   "entity.name": "NOTIFY01",
+   "ipAddress": [
+    "10.1.5.51"
+   ]
+  },
+  {
+   "id": "HOST-0000000000000907",
+   "entity.name": "rep01.prod.example.internal",
+   "ipAddress": [
+    "10.1.6.61"
+   ]
+  }
+ ],
+ "process_groups": [
+  {
+   "id": "PROCESS_GROUP-0000000000000800",
+   "entity.name": "Apache Tomcat gateway",
+   "softwareTechnologies": [
+    "JAVA"
+   ]
+  },
+  {
+   "id": "PROCESS_GROUP-0000000000000801",
+   "entity.name": "orders-service",
+   "softwareTechnologies": [
+    "JAVA"
+   ]
+  },
+  {
+   "id": "PROCESS_GROUP-0000000000000802",
+   "entity.name": "catalog-service",
+   "softwareTechnologies": [
+    "JAVA"
+   ]
+  },
+  {
+   "id": "PROCESS_GROUP-0000000000000803",
+   "entity.name": "JBoss billing",
+   "softwareTechnologies": [
+    "JAVA"
+   ]
+  },
+  {
+   "id": "PROCESS_GROUP-0000000000000804",
+   "entity.name": "IIS app pool Notifications",
+   "softwareTechnologies": [
+    "IIS",
+    "DOTNET"
+   ]
+  },
+  {
+   "id": "PROCESS_GROUP-0000000000000805",
+   "entity.name": "report-runner",
+   "softwareTechnologies": [
+    "JAVA"
+   ]
+  }
+ ],
+ "process_group_instances": [
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000600",
+   "entity.name": "Apache Tomcat gateway",
+   "instance_of": "PROCESS_GROUP-0000000000000800",
+   "belongs_to_host": "HOST-0000000000000900"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000601",
+   "entity.name": "Apache Tomcat gateway",
+   "instance_of": "PROCESS_GROUP-0000000000000800",
+   "belongs_to_host": "HOST-0000000000000901"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000602",
+   "entity.name": "orders-service",
+   "instance_of": "PROCESS_GROUP-0000000000000801",
+   "belongs_to_host": "HOST-0000000000000902"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000603",
+   "entity.name": "orders-service",
+   "instance_of": "PROCESS_GROUP-0000000000000801",
+   "belongs_to_host": "HOST-0000000000000903"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000604",
+   "entity.name": "catalog-service",
+   "instance_of": "PROCESS_GROUP-0000000000000802",
+   "belongs_to_host": "HOST-0000000000000904"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000605",
+   "entity.name": "JBoss billing",
+   "instance_of": "PROCESS_GROUP-0000000000000803",
+   "belongs_to_host": "HOST-0000000000000905"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000606",
+   "entity.name": "IIS app pool Notifications",
+   "instance_of": "PROCESS_GROUP-0000000000000804",
+   "belongs_to_host": "HOST-0000000000000906"
+  },
+  {
+   "id": "PROCESS_GROUP_INSTANCE-000000000000607",
+   "entity.name": "report-runner",
+   "instance_of": "PROCESS_GROUP-0000000000000805",
+   "belongs_to_host": "HOST-0000000000000907"
+  }
+ ],
+ "services": [
+  {
+   "id": "SERVICE-0000000000000700",
+   "entity.name": "gateway-api",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000800"
+   ]
+  },
+  {
+   "id": "SERVICE-0000000000000701",
+   "entity.name": "OrdersService",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000801"
+   ]
+  },
+  {
+   "id": "SERVICE-0000000000000702",
+   "entity.name": "CatalogService",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000802"
+   ]
+  },
+  {
+   "id": "SERVICE-0000000000000703",
+   "entity.name": "BillingService",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000803"
+   ]
+  },
+  {
+   "id": "SERVICE-0000000000000704",
+   "entity.name": "Notifications.Api",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000804"
+   ]
+  },
+  {
+   "id": "SERVICE-0000000000000705",
+   "entity.name": "ReportRunner",
+   "serviceType": "WEB_SERVICE",
+   "runs_on_pg": [
+    "PROCESS_GROUP-0000000000000805"
+   ]
+  },
+  {
+   "id": "SERVICE-00000000000007A1",
+   "entity.name": "ORDERS",
+   "serviceType": "DATABASE_SERVICE",
+   "runs_on_pg": [],
+   "databaseHostNames": [
+    "pg-orders.prod.example.internal"
+   ]
+  },
+  {
+   "id": "SERVICE-00000000000007A2",
+   "entity.name": "billing-svc.internal:8443",
+   "serviceType": "EXTERNAL_SERVICE",
+   "runs_on_pg": []
+  }
+ ],
+ "endpoints": [
+  {
+   "dt.entity.service": "SERVICE-0000000000000700",
+   "endpoint.name": "GET /api/v2/login"
+  },
+  {
+   "dt.entity.service": "SERVICE-0000000000000700",
+   "endpoint.name": "GET /api/v2/products/search"
+  },
+  {
+   "dt.entity.service": "SERVICE-0000000000000700",
+   "endpoint.name": "GET /api/v2/cart"
+  },
+  {
+   "dt.entity.service": "SERVICE-0000000000000701",
+   "endpoint.name": "POST /orders/place"
+  },
+  {
+   "dt.entity.service": "SERVICE-0000000000000701",
+   "endpoint.name": "POST /orders/cancel"
+  }
+ ]
+}

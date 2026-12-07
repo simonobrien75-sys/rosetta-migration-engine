@@ -1,0 +1,60 @@
+{
+  "_fixture_note": "Synthetic Dynatrace side for the entity-matching heuristic (docs/appd-workstream.md section 4). Shape mimics DQL results from fetch dt.entity.service / process_group / process_group_instance / host, plus endpoints from: timeseries sum(dt.service.request.count), by:{dt.entity.service, endpoint.name}. IDs are fake. _expected_matches are the target heuristic outputs for tests.",
+  "hosts": [
+    {"id": "HOST-0000000000000501", "entity.name": "web01.prod.example.internal", "ipAddress": ["10.0.1.11"]},
+    {"id": "HOST-0000000000000502", "entity.name": "web02.prod.example.internal", "ipAddress": ["10.0.1.12"]},
+    {"id": "HOST-0000000000000503", "entity.name": "app01", "ipAddress": ["10.0.2.21"]},
+    {"id": "HOST-0000000000000504", "entity.name": "app02", "ipAddress": ["10.0.2.22"]},
+    {"id": "HOST-0000000000000505", "entity.name": "WININV01", "ipAddress": ["10.0.3.31"]}
+  ],
+  "process_groups": [
+    {"id": "PROCESS_GROUP-00000000000000A1", "entity.name": "Apache Tomcat web-frontend", "softwareTechnologies": ["APACHE_TOMCAT", "JAVA"]},
+    {"id": "PROCESS_GROUP-00000000000000A2", "entity.name": "checkout-service", "softwareTechnologies": ["APACHE_TOMCAT", "JAVA"]},
+    {"id": "PROCESS_GROUP-00000000000000A3", "entity.name": "JBoss payment", "softwareTechnologies": ["JBOSS", "JAVA"]},
+    {"id": "PROCESS_GROUP-00000000000000A4", "entity.name": "IIS app pool Inventory", "softwareTechnologies": ["IIS", "DOTNET"]}
+  ],
+  "process_group_instances": [
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B01", "entity.name": "Apache Tomcat web-frontend", "instance_of": "PROCESS_GROUP-00000000000000A1", "belongs_to_host": "HOST-0000000000000501"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B02", "entity.name": "Apache Tomcat web-frontend", "instance_of": "PROCESS_GROUP-00000000000000A1", "belongs_to_host": "HOST-0000000000000502"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B03", "entity.name": "checkout-service", "instance_of": "PROCESS_GROUP-00000000000000A2", "belongs_to_host": "HOST-0000000000000503"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B04", "entity.name": "checkout-service", "instance_of": "PROCESS_GROUP-00000000000000A2", "belongs_to_host": "HOST-0000000000000504"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B05", "entity.name": "JBoss payment", "instance_of": "PROCESS_GROUP-00000000000000A3", "belongs_to_host": "HOST-0000000000000503"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B06", "entity.name": "JBoss payment", "instance_of": "PROCESS_GROUP-00000000000000A3", "belongs_to_host": "HOST-0000000000000504"},
+    {"id": "PROCESS_GROUP_INSTANCE-0000000000000B07", "entity.name": "IIS app pool Inventory", "instance_of": "PROCESS_GROUP-00000000000000A4", "belongs_to_host": "HOST-0000000000000505"}
+  ],
+  "services": [
+    {"id": "SERVICE-00000000000000C1", "entity.name": "web-frontend", "serviceType": "WEB_REQUEST_SERVICE", "runs_on_pg": ["PROCESS_GROUP-00000000000000A1"]},
+    {"id": "SERVICE-00000000000000C2", "entity.name": "CheckoutService", "serviceType": "WEB_SERVICE", "runs_on_pg": ["PROCESS_GROUP-00000000000000A2"]},
+    {"id": "SERVICE-00000000000000C3", "entity.name": "PaymentService", "serviceType": "WEB_SERVICE", "runs_on_pg": ["PROCESS_GROUP-00000000000000A3"]},
+    {"id": "SERVICE-00000000000000C4", "entity.name": "PaymentService (internal)", "serviceType": "JAVA_METHOD", "runs_on_pg": ["PROCESS_GROUP-00000000000000A3"]},
+    {"id": "SERVICE-00000000000000C5", "entity.name": "Inventory.Api", "serviceType": "WEB_SERVICE", "runs_on_pg": ["PROCESS_GROUP-00000000000000A4"]},
+    {"id": "SERVICE-00000000000000C6", "entity.name": "ORDERSDB", "serviceType": "DATABASE_SERVICE", "databaseVendor": "ORACLE", "databaseHostNames": ["oracle-db01.prod.example.internal"]},
+    {"id": "SERVICE-00000000000000C7", "entity.name": "payments.example.com:443", "serviceType": "OPAQUE_SERVICE"}
+  ],
+  "endpoints": [
+    {"dt.entity.service": "SERVICE-00000000000000C1", "endpoint.name": "POST /api/cart/add"},
+    {"dt.entity.service": "SERVICE-00000000000000C1", "endpoint.name": "GET /api/cart/view"},
+    {"dt.entity.service": "SERVICE-00000000000000C1", "endpoint.name": "GET /search"},
+    {"dt.entity.service": "SERVICE-00000000000000C2", "endpoint.name": "POST /shop/checkout"},
+    {"dt.entity.service": "SERVICE-00000000000000C3", "endpoint.name": "authorize"},
+    {"dt.entity.service": "SERVICE-00000000000000C5", "endpoint.name": "POST /api/stock/reserve"}
+  ],
+  "_expected_matches": [
+    {"appd": "tier:Web", "dt": "SERVICE-00000000000000C1", "band": "suggest", "why": "name tokens differ (web vs web-frontend); boosted because both node hosts resolve to PG A1, which hosts only service C1"},
+    {"appd": "tier:Checkout", "dt": "SERVICE-00000000000000C2", "band": "auto", "why": "normalised 'checkout' equals 'checkoutservice' minus the 'service' suffix; hosts agree"},
+    {"appd": "tier:Payment", "dt": "SERVICE-00000000000000C3", "band": "suggest", "why": "two services on PG A3 (C3, C4); ambiguity penalty applies; WEB_SERVICE preferred over JAVA_METHOD"},
+    {"appd": "tier:Inventory", "dt": "SERVICE-00000000000000C5", "band": "auto", "why": "name token match plus host WININV01 exact"},
+    {"appd": "tier:Legacy-Batch", "dt": null, "band": "unmapped", "why": "host batch01 not monitored by OneAgent"},
+    {"appd": "node:checkout-node-01", "dt": "PROCESS_GROUP_INSTANCE-0000000000000B03", "band": "auto", "why": "machineName short name app01 equals host app01, IP 10.0.2.21 agrees; PGI of the tier PG on that host"},
+    {"appd": "node:payment-node-01", "dt": "PROCESS_GROUP_INSTANCE-0000000000000B05", "band": "auto", "why": "same host as checkout-node-01 but the tier PG differs, so the PGI is unique"},
+    {"appd": "bt:Checkout", "dt": "SERVICE-00000000000000C2|POST /shop/checkout", "band": "suggest", "why": "display name differs; internalName /shop/checkout equals endpoint path after stripping HTTP method"},
+    {"appd": "bt:/api/cart/add", "dt": "SERVICE-00000000000000C1|POST /api/cart/add", "band": "auto", "why": "URL path exact after stripping method"},
+    {"appd": "bt:Payment Authorize", "dt": "SERVICE-00000000000000C3|authorize", "band": "suggest", "why": "internalName method name authorize equals endpoint name"},
+    {"appd": "bt:StockController.Reserve", "dt": "SERVICE-00000000000000C5|POST /api/stock/reserve", "band": "review", "why": "token overlap only (stock, reserve)"},
+    {"appd": "bt:NightlyReconcileJob", "dt": null, "band": "unmapped", "why": "POJO background BT on an unmonitored host; needs a custom service in Dynatrace"},
+    {"appd": "bt:_APPDYNAMICS_DEFAULT_TX_", "dt": null, "band": "skip", "why": "AppD catch-all BT; never map"},
+    {"appd": "backend:ORDERSDB-Oracle DB-oracle-db01.prod.example.internal", "dt": "SERVICE-00000000000000C6", "band": "auto", "why": "DATABASE property equals service name and HOST property is in databaseHostNames"},
+    {"appd": "backend:payments.example.com:443", "dt": "SERVICE-00000000000000C7", "band": "auto", "why": "exact name"},
+    {"appd": "backend:Active MQ-orders.queue", "dt": null, "band": "unmapped", "why": "messaging destination; DT models queues differently (messaging spans), manual"}
+  ]
+}

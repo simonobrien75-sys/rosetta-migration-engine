@@ -1,0 +1,31 @@
+source_system,source_label,metric_pattern,dt_dimension,entity_type,on_drop
+grafana,instance,,dt.entity.host,HOST,
+grafana,instance,probe_.*,,,blackbox target label has no OneAgent dimension
+grafana,nodename,,dt.entity.host,HOST,
+grafana,mountpoint,,dt.entity.disk,DISK,
+grafana,device,node_network_.*,dt.entity.network_interface,NETWORK_INTERFACE,
+grafana,device,node_disk_.*,dt.entity.disk,DISK,
+grafana,device,node_filesystem_.*,dt.entity.disk,DISK,
+grafana,job,,,,
+grafana,fstype,,,,fstype filter dropped: OneAgent reports local disks only
+grafana,unit,kube_.*,,,
+grafana,origin_prometheus,(container|kube|kubelet)_.*,k8s.cluster.name,KUBERNETES_CLUSTER,
+grafana,origin_prometheus,,,,cluster selector dropped: OneAgent hosts are not labelled with the Prometheus origin
+grafana,node,,k8s.node.name,KUBERNETES_NODE,
+grafana,kubernetes_io_hostname,,k8s.node.name,KUBERNETES_NODE,
+grafana,namespace,,k8s.namespace.name,CLOUD_APPLICATION_NAMESPACE,
+grafana,pod,,k8s.pod.name,,
+grafana,pod_name,,k8s.pod.name,,
+grafana,container,,k8s.container.name,,
+grafana,container_name,,k8s.container.name,,
+grafana,name,container_.*,,,docker container-name filter dropped (Dynatrace reports Kubernetes containers only)
+grafana,application,,,,Micrometer application selector dropped: scope by Dynatrace service/process group instead
+grafana,status,http_server_requests_.*,,,HTTP status filter dropped
+grafana,id,jvm_.*,,,JVM pool/buffer selector dropped: values are aggregated across pools
+opsview,host,,dt.entity.host,HOST,
+opsview,mountpoint,,dt.entity.disk,DISK,
+appd,node,,dt.entity.host,HOST,
+appd,tier,,dt.entity.service,SERVICE,
+opsview,period,,,,
+opsview,threshold_unit,,,,
+opsview,mode,,,,

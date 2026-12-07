@@ -1,0 +1,180 @@
+{
+ "list": [
+  {
+   "name": "Web - Stress",
+   "servicechecks": [
+    {
+     "name": "Stress 01: check_load -w 5,4,3 -c 10,8,6 -r"
+    },
+    {
+     "name": "Stress 06: check_swap -w 50% -c 20%"
+    },
+    {
+     "name": "Stress 11: check_http -H $HOSTADDRESS$ -S --sni -u"
+    },
+    {
+     "name": "Stress 16: check_smtp -H mail.example.com -S -p 58"
+    },
+    {
+     "name": "Stress 21: check_snmp -H $HOSTADDRESS$ -C %SNMP_CO"
+    },
+    {
+     "name": "Stress 26: check_by_ssh -H $HOSTADDRESS$ -C '/usr/li"
+    },
+    {
+     "name": "Stress 31: check_mysql -H db1 -u monitor -p %DBPASS"
+    },
+    {
+     "name": "Stress 36: check_redis -H cache1 -w 80 -c 90 --memo"
+    },
+    {
+     "name": "Stress 41: check_dummy 0 'passive placeholder'"
+    },
+    {
+     "name": "Stress 46: check_http -H $_HOSTFQDN$ -u '/api/v1/p"
+    }
+   ]
+  },
+  {
+   "name": "DB - Stress",
+   "servicechecks": [
+    {
+     "name": "Stress 02: check_load --warning=@1:5 --critical=~:"
+    },
+    {
+     "name": "Stress 07: check_procs -w 250 -c 400 -s Z"
+    },
+    {
+     "name": "Stress 12: check_http -H shop.example.com -S -C 30"
+    },
+    {
+     "name": "Stress 17: check_ssh -p 2222 $HOSTADDRESS$"
+    },
+    {
+     "name": "Stress 22: check_snmp -H $HOSTADDRESS$ -P 3 -L aut"
+    },
+    {
+     "name": "Stress 27: check_nt -H $HOSTADDRESS$ -v CPULOAD"
+    },
+    {
+     "name": "Stress 32: check_pgsql -H db2 -d orders -w 2 -c 5"
+    },
+    {
+     "name": "Stress 37: check_rabbitmq_queue -H mq1 --queue orders -w 100"
+    },
+    {
+     "name": "Stress 42: custom_check_orders.sh --region eu-west-2 --thresho"
+    },
+    {
+     "name": "Stress 47: check_iostat -d sda -w 100,1000,1000 -c 2"
+    }
+   ]
+  },
+  {
+   "name": "Windows - Stress",
+   "servicechecks": [
+    {
+     "name": "Stress 03: check_disk -w 20% -c 10% -p / -p /var -"
+    },
+    {
+     "name": "Stress 08: check_procs -C java -a 'tomcat' -c 1:1"
+    },
+    {
+     "name": "Stress 13: check_http -I 10.0.0.5 -p 8443 -S -k 'X"
+    },
+    {
+     "name": "Stress 18: check_ping -H $HOSTADDRESS$ -w 100.0,20"
+    },
+    {
+     "name": "Stress 23: check_snmp_interface -H $HOSTADDRESS$ -n eth0 -w"
+    },
+    {
+     "name": "Stress 28: check_nt -H $HOSTADDRESS$ -v USEDDISK"
+    },
+    {
+     "name": "Stress 33: check_oracle --tablespace USERS 90 95"
+    },
+    {
+     "name": "Stress 38: check_kafka_lag --group billing -w 10000 -c"
+    },
+    {
+     "name": "Stress 43: check_load"
+    },
+    {
+     "name": "Stress 48: check_netint -n 'eth*' -w 80% -c 95%"
+    }
+   ]
+  },
+  {
+   "name": "Network - Stress",
+   "servicechecks": [
+    {
+     "name": "Stress 04: check_disk -w 2048 -c 1024 -u MB -A -i"
+    },
+    {
+     "name": "Stress 09: check_users -w 5 -c 10"
+    },
+    {
+     "name": "Stress 14: check_tcp -H $HOSTADDRESS$ -p 5432 -w"
+    },
+    {
+     "name": "Stress 19: check_ntp_time -H pool.ntp.org -w 0.5 -c 1"
+    },
+    {
+     "name": "Stress 24: check_nrpe -H $HOSTADDRESS$ -c check_di"
+    },
+    {
+     "name": "Stress 29: check_nt -H $HOSTADDRESS$ -v SERVICES"
+    },
+    {
+     "name": "Stress 34: check_mssql_health --mode connection-time -w 1"
+    },
+    {
+     "name": "Stress 39: check_file_age -w 3600 -c 7200 -f /var/back"
+    },
+    {
+     "name": "Stress 44: check_disk -w 10% -c 5% -W 10% -K 5% -p"
+    },
+    {
+     "name": "Stress 49: check_cluster --service -l 'web pool' -d $"
+    }
+   ]
+  },
+  {
+   "name": "OS - Linux Stress",
+   "servicechecks": [
+    {
+     "name": "Stress 05: check_disk -w %DISKWARN% -c %DISKCRIT%"
+    },
+    {
+     "name": "Stress 10: check_memory -w 80 -c 90 -f"
+    },
+    {
+     "name": "Stress 15: check_dns -H example.com -s 8.8.8.8 -a"
+    },
+    {
+     "name": "Stress 20: check_ssl_cert -H example.com -w 30 -c 7 --"
+    },
+    {
+     "name": "Stress 25: check_nrpe -H $HOSTADDRESS$ -c check_cu"
+    },
+    {
+     "name": "Stress 30: check_wmi_plus -H $HOSTADDRESS$ -m checkcpu"
+    },
+    {
+     "name": "Stress 35: check_jmx -U service:jmx:rmi:///jndi/r"
+    },
+    {
+     "name": "Stress 40: check_log -F /var/log/app.log -O /tmp/"
+    },
+    {
+     "name": "Stress 45: check_cpu_stats.sh -w 70 -c 90"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "rows": 5,
+  "allrows": 5
+ }
+}

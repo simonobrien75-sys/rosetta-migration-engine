@@ -1,0 +1,224 @@
+{
+ "schemaVersion": null,
+ "dashboardFormatVersion": "4.0",
+ "name": "Gateway JVM Template",
+ "description": "Synthetic holdout dashboard, grid canvas, node template.",
+ "properties": [],
+ "templateEntityType": "APPLICATION_COMPONENT_NODE",
+ "associatedEntityTemplates": null,
+ "minutesBeforeAnchorTime": 60,
+ "refreshInterval": 120000,
+ "height": 768,
+ "width": 1024,
+ "canvasType": "CANVAS_TYPE_GRID",
+ "layoutType": "",
+ "warRoom": false,
+ "template": false,
+ "widgetTemplates": [
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Heap used %",
+   "x": 0,
+   "y": 0,
+   "width": 6,
+   "height": 3,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Heap",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Heap",
+       "metricPath": "Application Infrastructure Performance|Gateway|Individual Nodes|gateway-node-01|JVM|Memory:Heap|Used %",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "GC time",
+   "x": 6,
+   "y": 0,
+   "width": 6,
+   "height": 3,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "GC",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "GC",
+       "metricPath": "Application Infrastructure Performance|Gateway|Individual Nodes|gateway-node-01|JVM|Garbage Collection|GC Time Spent Per Min (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "Threads",
+   "x": 0,
+   "y": 3,
+   "width": 3,
+   "height": 2,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Threads",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Threads",
+       "metricPath": "Application Infrastructure Performance|Gateway|Individual Nodes|gateway-node-01|JVM|Threads|Current No. of Threads",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "CPU busy",
+   "x": 3,
+   "y": 3,
+   "width": 3,
+   "height": 2,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "CPU",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "CPU",
+       "metricPath": "Application Infrastructure Performance|Gateway|Individual Nodes|gateway-node-01|Hardware Resources|CPU|%Busy",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Orders node 2 heap",
+   "x": 6,
+   "y": 3,
+   "width": 6,
+   "height": 3,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Heap",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Heap",
+       "metricPath": "Application Infrastructure Performance|Orders|Individual Nodes|orders-node-02|JVM|Memory:Heap|Used %",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Disk used by volume",
+   "x": 0,
+   "y": 6,
+   "width": 12,
+   "height": 3,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Disk",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Disk",
+       "metricPath": "Application Infrastructure Performance|Gateway|Individual Nodes|gateway-node-01|Hardware Resources|Volumes|/data|Used (%)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "IFrameWidget",
+   "title": "Runbook",
+   "x": 0,
+   "y": 9,
+   "width": 12,
+   "height": 2,
+   "_expected": {
+    "tile": "markdown",
+    "series_mapped": []
+   },
+   "dataSeriesTemplates": null
+  }
+ ]
+}

@@ -1,0 +1,2765 @@
+[
+ {
+  "dimensions": [
+   "service",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "cass_jvm_heap",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "cass_jvm_heap_max",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "container_name",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "service.instance.id",
+   "service.name",
+   "systemd_service_name"
+  ],
+  "metric.key": "container_cpu_usage_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "container",
+   "device",
+   "id",
+   "kubernetes_io_hostname",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_fs_limit_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "device",
+   "id",
+   "kubernetes_io_hostname",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_fs_usage_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_memory_rss",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "container_name",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "service.instance.id",
+   "service.name",
+   "systemd_service_name"
+  ],
+  "metric.key": "container_memory_working_set_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container_name",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "pod_name",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_network_receive_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "container_name",
+   "id",
+   "image",
+   "kubernetes_io_hostname",
+   "name",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "pod_name",
+   "rkt_container_name",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_network_transmit_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_spec_cpu_quota",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "container_spec_memory_limit_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name",
+   "status"
+  ],
+  "metric.key": "http_server_requests_seconds_count",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name",
+   "status"
+  ],
+  "metric.key": "http_server_requests_seconds_max",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name",
+   "status"
+  ],
+  "metric.key": "http_server_requests_seconds_sum",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jetty_threads_busy",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jetty_threads_config_max",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jetty_threads_current",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_buffer_count_buffers",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_buffer_memory_used_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_buffer_total_capacity_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_classes_loaded_classes",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_gc_memory_allocated_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_gc_memory_promoted_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_gc_pause_seconds_count",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_gc_pause_seconds_max",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_gc_pause_seconds_sum",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "area",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_memory_committed_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "area",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_memory_max_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "area",
+   "id",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_memory_used_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_threads_daemon_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_threads_live_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_threads_peak_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "jvm_threads_states_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_configmap_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_node_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "key",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_node_spec_taint",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "node",
+   "origin_prometheus",
+   "resource",
+   "service.instance.id",
+   "service.name",
+   "unit"
+  ],
+  "metric.key": "kube_node_status_allocatable",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "node",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name",
+   "status"
+  ],
+  "metric.key": "kube_node_status_condition",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_pod_container_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "resource",
+   "service.instance.id",
+   "service.name",
+   "unit"
+  ],
+  "metric.key": "kube_pod_container_resource_limits",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "resource",
+   "service.instance.id",
+   "service.name",
+   "unit"
+  ],
+  "metric.key": "kube_pod_container_resource_requests",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "container",
+   "namespace",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_pod_container_status_restarts_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_pod_created",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "created_by_kind",
+   "namespace",
+   "node",
+   "origin_prometheus",
+   "pod",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_pod_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "persistentvolumeclaim",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_pod_spec_volumes_persistentvolumeclaims_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_secret_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kube_service_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kubelet_volume_stats_available_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "namespace",
+   "origin_prometheus",
+   "persistentvolumeclaim",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "kubelet_volume_stats_used_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "logback_events_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "kubernetes_io_hostname",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "machine_cpu_cores",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "kubernetes_io_hostname",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "machine_memory_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_arp_entries",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_boot_time_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_context_switches_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cooling_device_cur_state",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cooling_device_max_state",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "package",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_core_throttles_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_guest_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_scaling_frequency_hertz",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_scaling_frequency_max_hertz",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_scaling_frequency_min_hertz",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "cpu",
+   "mode",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_cpu_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_discard_time_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_discarded_sectors_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_discards_completed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_discards_merged_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_flush_requests_time_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_flush_requests_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_io_now",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "device",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_io_time_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_io_time_weighted_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "device",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_read_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_read_time_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "device",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_reads_completed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_reads_merged_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_write_time_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "device",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_writes_completed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_writes_merged_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "device",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_disk_written_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_edac_correctable_errors_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_edac_uncorrectable_errors_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_entropy_available_bits",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_entropy_pool_size_bits",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filefd_allocated",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filefd_maximum",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_avail_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_device_error",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_files",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "mountpoint",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_files_free",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_free_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "fstype",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_readonly",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "device",
+   "fstype",
+   "mountpoint",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_filesystem_size_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_forks_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_chip_names",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_fan_min_rpm",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_fan_rpm",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_temp_celsius",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_temp_crit_alarm_celsius",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_temp_crit_celsius",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_temp_crit_hyst_celsius",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_hwmon_temp_max_celsius",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "cpu",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_interrupts_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_intr_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_kernel_hung_tasks_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_load1",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_load15",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_load5",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_active_anon_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_active_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_active_file_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_anonhugepages_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_anonpages_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_buffers_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_cached_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_commitlimit_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_committed_as_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_directmap1g_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_directmap2m_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_directmap4k_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_dirty_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hardwarecorrupted_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hugepages_free",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hugepages_rsvd",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hugepages_surp",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hugepages_total",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_hugepagesize_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_inactive_anon_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_inactive_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_inactive_file_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_kernelstack_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_mapped_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_memavailable_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_memfree_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_memtotal_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_mlocked_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_nfs_unstable_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_pagetables_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_percpu_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_sreclaimable_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_sunreclaim_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_shmemhugepages_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_shmempmdmapped_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_shmem_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_slab_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_swapcached_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_swapfree_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_swaptotal_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_unevictable_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_vmallocchunk_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_vmalloctotal_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_vmallocused_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_writebacktmp_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_writeback_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_zswap_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_memory_zswapped_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp6_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp6_inmsgs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp6_outmsgs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp_inmsgs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_icmp_outmsgs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_ip6_inoctets",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_ip6_outoctets",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_ipext_inoctets",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_ipext_outoctets",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_listendrops",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_listenoverflows",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_syncookiesfailed",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_syncookiesrecv",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_syncookiessent",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_tcpofoqueue",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_tcprcvqdrop",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_tcpsynretrans",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcpext_tcptimeouts",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_activeopens",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_currestab",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_inerrs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_insegs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_outrsts",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_outsegs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_passiveopens",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_tcp_retranssegs",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_indatagrams",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_noports",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_outdatagrams",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_rcvbuferrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp6_sndbuferrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udplite6_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udplite_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_indatagrams",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_inerrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_noports",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_outdatagrams",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_rcvbuferrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_netstat_udp_sndbuferrors",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_carrier",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_carrier_down_changes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_mtu_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "device",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_compressed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_drop_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_errs_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_fifo_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_frame_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_multicast_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_nohandler_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_receive_packets_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_speed_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "device",
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_bytes_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_carrier_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_colls_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_compressed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_drop_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_errs_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_fifo_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_network_transmit_packets_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_nf_conntrack_entries",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_nf_conntrack_entries_limit",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_power_supply_online",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_power_supply_present",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_cpu_waiting_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_io_stalled_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_io_waiting_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_irq_stalled_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_memory_stalled_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_pressure_memory_waiting_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_processes_max_processes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_processes_max_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_processes_pids",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_processes_state",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_processes_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_procs_blocked",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_procs_running",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_schedstat_running_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_schedstat_timeslices_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_schedstat_waiting_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_scrape_collector_duration_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_scrape_collector_success",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_frag6_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_frag_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_frag_memory",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_raw6_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_raw_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp6_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_alloc",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_mem",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_mem_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_orphan",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_tcp_tw",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udp6_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udplite6_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udplite_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udp_inuse",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udp_mem",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_udp_mem_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_sockstat_sockets_used",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_softnet_dropped_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_softnet_flow_limit_count_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_softnet_processed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_softnet_received_rps_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_softnet_times_squeezed_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_systemd_socket_accepted_connections_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_systemd_socket_current_connections",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_systemd_socket_refused_connections_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name",
+   "state"
+  ],
+  "metric.key": "node_systemd_units",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name",
+   "state"
+  ],
+  "metric.key": "node_tcp_connection_states",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_textfile_scrape_error",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_time_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_estimated_error_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_frequency_adjustment_ratio",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_loop_time_constant",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_maxerror_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_offset_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_sync_status",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_tai_offset_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_timex_tick_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "ip",
+   "queue",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_udp_queues",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "origin_prometheus",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_uname_info",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_oom_kill",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pgfault",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pgmajfault",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pgpgin",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pgpgout",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pswpin",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "node_vmstat_pswpout",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_dns_lookup_time_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_duration_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_http_duration_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_http_ssl",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_http_status_code",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_http_version",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_ssl_earliest_cert_expiry",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "probe_success",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_cpu_seconds_total",
+  "type": "counter"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_cpu_usage",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_files_max_files",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_files_open_files",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_max_fds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_memory_rss_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_memory_swap_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_memory_vss_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_open_fds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_resident_memory_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_start_time_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_uptime_seconds",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_virtual_memory_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "process_virtual_memory_max_bytes",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "system_cpu_count",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "system_cpu_usage",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "system_load_average_1m",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "tomcat_threads_busy_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "tomcat_threads_config_max_threads",
+  "type": "gauge"
+ },
+ {
+  "dimensions": [
+   "application",
+   "service.instance.id",
+   "service.name"
+  ],
+  "metric.key": "tomcat_threads_current_threads",
+  "type": "gauge"
+ }
+]

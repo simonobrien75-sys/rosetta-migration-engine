@@ -1,0 +1,787 @@
+{
+ "apiVersion": 1,
+ "groups": [
+  {
+   "orgId": 1,
+   "name": "stress",
+   "folder": "Stress",
+   "interval": "1m",
+   "rules": [
+    {
+     "uid": "s1",
+     "title": "p95 latency high",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "p95 latency high — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_server_request_duration_seconds_bucket[5m])))",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "mean",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0.8
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s2",
+     "title": "5xx ratio above 5%",
+     "condition": "C",
+     "for": "2m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "5xx ratio above 5% — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "sum(rate(http_server_request_duration_seconds_count{status=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count[5m]))",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0.05
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s3",
+     "title": "Error ratio via math",
+     "condition": "F",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Error ratio via math — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "sum(rate(http_server_request_duration_seconds_count{status=~\"5..\"}[5m]))",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "sum(rate(http_server_request_duration_seconds_count[5m]))",
+        "refId": "B",
+        "instant": false
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "C"
+       }
+      },
+      {
+       "refId": "D",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "B",
+        "reducer": "last",
+        "refId": "D"
+       }
+      },
+      {
+       "refId": "E",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "math",
+        "expression": "$C / $D * 100",
+        "refId": "E"
+       }
+      },
+      {
+       "refId": "F",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "E",
+        "refId": "F",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            5
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s4",
+     "title": "Load outside normal band",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Load outside normal band — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "node_load1",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "max",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "outside_range",
+           "params": [
+            0.1,
+            8
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s5",
+     "title": "Memory inside danger band",
+     "condition": "C",
+     "for": "0s",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Memory inside danger band — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "(node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "within_range",
+           "params": [
+            90,
+            100
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s6",
+     "title": "Disk will fill",
+     "condition": "C",
+     "for": "15m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Disk will fill — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "predict_linear(node_filesystem_avail_bytes{mountpoint=\"/\"}[6h], 4 * 3600) < 0",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "count",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s7",
+     "title": "Classic multi-condition OR",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Classic multi-condition OR — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "node_load1",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "node_load5",
+        "refId": "B",
+        "instant": false
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "classic_conditions",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            8
+           ]
+          },
+          "operator": {
+           "type": "and"
+          },
+          "query": {
+           "params": [
+            "A"
+           ]
+          },
+          "reducer": {
+           "type": "avg"
+          }
+         },
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            6
+           ]
+          },
+          "operator": {
+           "type": "or"
+          },
+          "query": {
+           "params": [
+            "B"
+           ]
+          },
+          "reducer": {
+           "type": "max"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s8",
+     "title": "Exporter absent",
+     "condition": "C",
+     "for": "1m",
+     "noDataState": "Alerting",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Exporter absent — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "absent(up{job=\"node-exporter\"})",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s9",
+     "title": "Summary quantile (unsupported)",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Summary quantile (unsupported) — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "rpc_duration_seconds{quantile=\"0.99\"}",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            2
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s10",
+     "title": "Low memory lt",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Low memory lt — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "min",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "lt",
+           "params": [
+            10
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s11",
+     "title": "Network spike vs 1h ago",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Network spike vs 1h ago — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "sum(rate(node_network_receive_bytes_total[5m])) / sum(rate(node_network_receive_bytes_total[5m] offset 1h))",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            3
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "s12",
+     "title": "Ünïcödé 名前 rule 🚨",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "NoData",
+     "execErrState": "Error",
+     "labels": {
+      "severity": "critical",
+      "team": "platform"
+     },
+     "annotations": {
+      "summary": "Ünïcödé 名前 rule 🚨 — with ‘quotes’, \"double\" and D'Arcy's apostrophe"
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "prom",
+       "model": {
+        "expr": "node_load15",
+        "refId": "A",
+        "instant": false
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "B"
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "type": "threshold",
+        "expression": "B",
+        "refId": "C",
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            12
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

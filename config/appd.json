@@ -1,0 +1,11 @@
+{
+  "_comment": "AppD decision-engine settings (docs/appd-workstream.md sections 3 and 6). Thresholds are dtmigrate's own, tunable.",
+  "builtin_thresholds": {
+    "_comment": "D-NODE-HW-BUILTIN / D-SERVER-BUILTIN: a static host rule is only migrated when it is materially stricter than Davis' built-in host detection",
+    "cpu_busy_pct": 85,
+    "memory_used_pct": 85,
+    "disk_used_pct": 80
+  },
+  "window": {"violating_ratio": 0.6, "min_window": 3, "max_window": 60},
+  "app_tag": "appd.application"
+}

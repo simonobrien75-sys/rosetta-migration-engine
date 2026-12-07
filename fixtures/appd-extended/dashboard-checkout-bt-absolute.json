@@ -1,0 +1,149 @@
+{
+  "schemaVersion": null,
+  "dashboardFormatVersion": "4.0",
+  "name": "Checkout BT Health",
+  "description": "Checkout and payment business transactions, absolute canvas. Synthetic fixture; key set follows the CustomDashboardImportExportServlet export (top-level keys per the Config Import/Export API docs). Widget subtree keys (metricMatchCriteriaTemplate, entityMatchCriteria, metricExpressionTemplate) are from practitioner exports and are UNVERIFIED in official docs. _expected on widgets is the Gen3 target for tests.",
+  "properties": [],
+  "templateEntityType": "APPLICATION_COMPONENT_NODE",
+  "associatedEntityTemplates": null,
+  "minutesBeforeAnchorTime": 60,
+  "startDate": null,
+  "endDate": null,
+  "refreshInterval": 120000,
+  "backgroundColor": 15856629,
+  "color": 15856629,
+  "height": 1024,
+  "width": 1440,
+  "canvasType": "CANVAS_TYPE_ABSOLUTE",
+  "layoutType": "",
+  "warRoom": false,
+  "template": false,
+  "widgetTemplates": [
+    {
+      "widgetType": "TextWidget", "title": null, "x": 0, "y": 0, "width": 1440, "height": 60,
+      "_expected": {"tile": "markdown", "layout": {"x": 0, "w": 24}},
+      "text": "Checkout journey - owned by team-shop", "textAlign": "LEFT", "fontSize": 18, "dataSeriesTemplates": null
+    },
+    {
+      "widgetType": "MetricLabel", "title": "Checkout calls/min", "x": 0, "y": 60, "width": 360, "height": 180,
+      "_expected": {"tile": "data", "visualization": "singleValue", "layout": {"x": 0, "w": 6}, "dql_metric": "dt.service.request.count", "scope": "bt:Checkout"},
+      "minutesBeforeAnchorTime": -1, "isGlobal": true, "showLegend": false, "unit": "",
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "LINE", "metricType": "METRIC_DATA", "showRawMetricName": false, "colorPalette": null, "name": "Checkout CPM",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": null, "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute", "functionType": "VALUE", "displayName": "Calls per Minute", "inputMetricText": false,
+              "metricPath": "Business Transaction Performance|Business Transactions|Checkout|Checkout|Calls per Minute",
+              "scopeEntity": null, "relativeMetricPath": null
+            },
+            "rollupMetricData": true, "expressionString": "", "useActiveBaseline": false, "sortResultsAscending": false,
+            "maxResults": 10, "evaluationScopeType": null, "baselineName": null, "applicationName": "ecommerce", "metricDisplayNameStyle": "DISPLAY_NAME"
+          },
+          "axisPosition": null
+        }
+      ]
+    },
+    {
+      "widgetType": "MetricLabel", "title": "Checkout ART", "x": 360, "y": 60, "width": 360, "height": 180,
+      "_expected": {"tile": "data", "visualization": "singleValue", "layout": {"x": 6, "w": 6}, "unit_note": "µs in Grail; add unit conversion /1000 in DQL or set tile unit to ms"},
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "LINE", "metricType": "METRIC_DATA", "name": "ART",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": null, "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute", "functionType": "VALUE", "displayName": "Average Response Time (ms)",
+              "metricPath": "Business Transaction Performance|Business Transactions|Checkout|Checkout|Average Response Time (ms)"
+            },
+            "rollupMetricData": true, "applicationName": "ecommerce"
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "GaugeWidget", "title": "Checkout error %", "x": 720, "y": 60, "width": 360, "height": 180,
+      "_expected": {"tile": "data", "visualization": "gauge", "layout": {"x": 12, "w": 6}, "dql_shape": "100 * failure_count[] / count[] -> needs expression support"},
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "LINE", "metricType": "METRIC_DATA", "name": "Error %",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": null, "metricExpressionTemplate": {
+              "metricExpressionType": "Boolean", "functionType": "VALUE",
+              "expression1": {"metricExpressionType": "Absolute", "functionType": "VALUE", "metricPath": "Business Transaction Performance|Business Transactions|Checkout|Checkout|Errors per Minute"},
+              "expression2": {"metricExpressionType": "Absolute", "functionType": "VALUE", "metricPath": "Business Transaction Performance|Business Transactions|Checkout|Checkout|Calls per Minute"},
+              "operator": {"type": "DIVIDE"}
+            },
+            "rollupMetricData": true, "applicationName": "ecommerce"
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "HealthListWidget", "title": "Health rule status", "x": 1080, "y": 60, "width": 360, "height": 420,
+      "_expected": {"tile": "data", "visualization": "table", "layout": {"x": 18, "w": 6}, "dql": "fetch dt.davis.problems | filter event.status == \"ACTIVE\" | fields display_id, event.name, event.category"},
+      "entityType": "POLICY", "entityIds": [], "applicationReference": {"applicationName": "ecommerce", "entityType": "APPLICATION"}, "dataSeriesTemplates": null
+    },
+    {
+      "widgetType": "TimeSeriesGraph", "title": "ART by business transaction", "x": 0, "y": 240, "width": 1080, "height": 240,
+      "_expected": {"tile": "data", "visualization": "lineChart", "layout": {"x": 0, "w": 18}, "split": "endpoint.name, filtered to mapped BTs"},
+      "showLegend": true, "verticalAxisLabel": "ms",
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "LINE", "metricType": "METRIC_DATA", "name": "ART per BT",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": {
+              "matchCriteriaType": "SpecificEntities", "entityType": "BUSINESS_TRANSACTION",
+              "entityNames": [
+                {"applicationName": "ecommerce", "entityType": "BUSINESS_TRANSACTION", "entityName": "Checkout", "scopingEntityType": "APPLICATION_COMPONENT", "scopingEntityName": "Checkout", "subtype": null},
+                {"applicationName": "ecommerce", "entityType": "BUSINESS_TRANSACTION", "entityName": "Payment Authorize", "scopingEntityType": "APPLICATION_COMPONENT", "scopingEntityName": "Payment", "subtype": null}
+              ],
+              "summary": false
+            },
+            "metricExpressionTemplate": {"metricExpressionType": "Logical", "functionType": "VALUE", "displayName": "null", "relativeMetricPath": "Average Response Time (ms)"},
+            "rollupMetricData": false, "maxResults": 20, "applicationName": "ecommerce"
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "PieWidget", "title": "Calls by tier", "x": 0, "y": 480, "width": 480, "height": 300,
+      "_expected": {"tile": "data", "visualization": "pieChart", "layout": {"x": 0, "w": 8}, "dql_shape": "timeseries -> summarize by dt.entity.service (categorical), needs non-timeseries query"},
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "PIE", "metricType": "METRIC_DATA", "name": "CPM per tier",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": {"matchCriteriaType": "AllEntities", "entityType": "APPLICATION_COMPONENT", "entityNames": [], "summary": false},
+            "metricExpressionTemplate": {"metricExpressionType": "Logical", "functionType": "VALUE", "relativeMetricPath": "Calls per Minute"},
+            "rollupMetricData": true, "applicationName": "ecommerce"
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "TimeSeriesGraph", "title": "Orders DB response time", "x": 480, "y": 480, "width": 480, "height": 300,
+      "_expected": {"tile": "data", "visualization": "lineChart", "layout": {"x": 8, "w": 8}, "confidence": "low", "review": "backend metric -> database service response time"},
+      "dataSeriesTemplates": [
+        {
+          "seriesType": "LINE", "metricType": "METRIC_DATA", "name": "ORDERSDB ART",
+          "metricMatchCriteriaTemplate": {
+            "entityMatchCriteria": null,
+            "metricExpressionTemplate": {"metricExpressionType": "Absolute", "functionType": "VALUE",
+              "metricPath": "Backends|Discovered backend call - ORDERSDB-Oracle DB-oracle-db01.prod.example.internal|Average Response Time (ms)"},
+            "rollupMetricData": false, "applicationName": "ecommerce"
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "AnalyticsWidget", "title": "Checkout revenue (ADQL)", "x": 960, "y": 480, "width": 480, "height": 300,
+      "_expected": {"tile": "markdown", "review": "ADQL must be rewritten as DQL over bizevents"},
+      "adqlQueries": ["SELECT sum(segments.userData.cartTotal) FROM transactions WHERE transactionName = 'Checkout'"],
+      "analyticsWidgetType": "COLUMN", "dataSeriesTemplates": null
+    },
+    {
+      "widgetType": "FlowMapWidget", "title": "Application flow", "x": 0, "y": 780, "width": 1440, "height": 240,
+      "_expected": {"tile": "markdown", "review": "flow map has no tile; link to Smartscape / service flow"},
+      "flowmapType": "APPLICATION", "dataSeriesTemplates": null
+    }
+  ]
+}

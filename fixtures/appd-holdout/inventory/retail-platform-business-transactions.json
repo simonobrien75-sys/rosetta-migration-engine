@@ -1,0 +1,83 @@
+[
+ {
+  "id": 3100,
+  "name": "/api/v2/login",
+  "entryPointType": "SERVLET",
+  "internalName": "/api/v2/login",
+  "tierId": 101,
+  "tierName": "Gateway",
+  "background": false
+ },
+ {
+  "id": 3101,
+  "name": "/api/v2/products/search",
+  "entryPointType": "SERVLET",
+  "internalName": "/api/v2/products/search",
+  "tierId": 101,
+  "tierName": "Gateway",
+  "background": false
+ },
+ {
+  "id": 3102,
+  "name": "/api/v2/cart",
+  "entryPointType": "SERVLET",
+  "internalName": "/api/v2/cart",
+  "tierId": 101,
+  "tierName": "Gateway",
+  "background": false
+ },
+ {
+  "id": 3103,
+  "name": "Place Order",
+  "entryPointType": "SERVLET",
+  "internalName": "/orders/place",
+  "tierId": 102,
+  "tierName": "Orders",
+  "background": false
+ },
+ {
+  "id": 3104,
+  "name": "Cancel Order",
+  "entryPointType": "SERVLET",
+  "internalName": "/orders/cancel",
+  "tierId": 102,
+  "tierName": "Orders",
+  "background": false
+ },
+ {
+  "id": 3105,
+  "name": "Get Product",
+  "entryPointType": "WEB_SERVICE",
+  "internalName": "ProductService.get",
+  "tierId": 103,
+  "tierName": "Catalog",
+  "background": false
+ },
+ {
+  "id": 3106,
+  "name": "Charge Card",
+  "entryPointType": "WEB_SERVICE",
+  "internalName": "BillingService.charge",
+  "tierId": 104,
+  "tierName": "Billing",
+  "background": false
+ },
+ {
+  "id": 3107,
+  "name": "Send Email",
+  "entryPointType": "ASP_DOTNET_WEB_SERVICE",
+  "internalName": "NotifyController.Send",
+  "tierId": 105,
+  "tierName": "Notifications",
+  "background": false
+ },
+ {
+  "id": 3199,
+  "name": "Nightly Report",
+  "entryPointType": "POJO",
+  "internalName": "ReportJob.run",
+  "tierId": 106,
+  "tierName": "Reporting",
+  "background": true
+ }
+]

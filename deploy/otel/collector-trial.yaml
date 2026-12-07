@@ -1,0 +1,45 @@
+# Day 2 trial copy of collector-config.yaml: 15s scrape so results arrive quickly; target is scripts/fake_exporter.py.
+# Reference OpenTelemetry Collector configuration for the Dynatrace migration
+# POC (see docs/otel-assumptions.md, O1-O5, O8-O10).
+#
+# Placeholders only. Supply the values through the environment; never commit a
+# real token:
+#   DT_ENV_URL    e.g. https://abc12345.live.dynatrace.com   (not .apps.dynatrace.com)
+#   DT_OTLP_TOKEN a token with scope openpipeline:metrics:ingest
+#                 (classic alternative: an API token with metrics.ingest, and
+#                  change the header value below to "Api-Token ${env:DT_OTLP_TOKEN}")
+
+receivers:
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: node-exporter        # becomes service.name (O19)
+          scrape_interval: 15s
+          static_configs:
+            - targets: ["127.0.0.1:9100"]  # node_exporter; windows_exporter also uses 9182
+    # trim_metric_suffixes is deliberately left at its default (false), so
+    # metric keys equal the Prometheus names (O5). Setting it to true is what
+    # the --otel-naming trim-suffixes scenario simulates.
+
+processors:
+  # Dynatrace accepts delta temporality only (O8). Without this processor
+  # monotonic counters and histograms are rejected.
+  cumulativetodelta:
+    max_staleness: 25h          # must exceed the scrape interval (O10)
+  # Optional on recent builds (O3); add "metric_start_time" before
+  # cumulativetodelta in the pipeline if your Collector build includes it.
+  batch: {}
+
+exporters:
+  otlphttp/dynatrace:
+    # The exporter appends /v1/metrics. HTTP/protobuf only (O1).
+    endpoint: ${env:DT_ENV_URL}/api/v2/otlp
+    headers:
+      Authorization: "Bearer ${env:DT_OTLP_TOKEN}"
+
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      processors: [cumulativetodelta, batch]
+      exporters: [otlphttp/dynatrace]

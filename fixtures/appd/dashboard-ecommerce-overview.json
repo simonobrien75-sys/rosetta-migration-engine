@@ -1,0 +1,161 @@
+{
+  "dashboardFormatVersion": "4.0",
+  "name": "Ecommerce Overview",
+  "description": "Tier health",
+  "width": 1200,
+  "height": 900,
+  "canvasType": "CANVAS_TYPE_ABSOLUTE",
+  "widgetTemplates": [
+    {
+      "widgetType": "TextWidget",
+      "title": "Header",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 76,
+      "dataSeriesTemplates": [],
+      "text": "## Ecommerce application overview"
+    },
+    {
+      "widgetType": "MetricLabel",
+      "title": "Calls / min",
+      "x": 0,
+      "y": 76,
+      "width": 300,
+      "height": 152,
+      "dataSeriesTemplates": [
+        {
+          "name": "Calls",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Overall Application Performance|Calls per Minute"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "MetricLabel",
+      "title": "Errors / min",
+      "x": 300,
+      "y": 76,
+      "width": 300,
+      "height": 152,
+      "dataSeriesTemplates": [
+        {
+          "name": "Errors",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Overall Application Performance|Errors per Minute"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "MetricLabel",
+      "title": "Avg response time",
+      "x": 600,
+      "y": 76,
+      "width": 300,
+      "height": 152,
+      "dataSeriesTemplates": [
+        {
+          "name": "ART",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Overall Application Performance|Average Response Time (ms)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "HealthListWidget",
+      "title": "Health rule status",
+      "x": 900,
+      "y": 76,
+      "width": 300,
+      "height": 152,
+      "dataSeriesTemplates": []
+    },
+    {
+      "widgetType": "TimeSeriesGraph",
+      "title": "Response time",
+      "x": 0,
+      "y": 228,
+      "width": 600,
+      "height": 304,
+      "dataSeriesTemplates": [
+        {
+          "name": "ART",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Overall Application Performance|Average Response Time (ms)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "TimeSeriesGraph",
+      "title": "Web tier CPU %Busy",
+      "x": 600,
+      "y": 228,
+      "width": 600,
+      "height": 304,
+      "dataSeriesTemplates": [
+        {
+          "name": "CPU",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Application Infrastructure Performance|Web|Hardware Resources|CPU|%Busy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "widgetType": "TimeSeriesGraph",
+      "title": "Checkout queue depth",
+      "x": 0,
+      "y": 532,
+      "width": 1200,
+      "height": 304,
+      "dataSeriesTemplates": [
+        {
+          "name": "Depth",
+          "metricType": "METRIC_DATA",
+          "metricMatchCriteriaTemplate": {
+            "applicationName": "ecommerce",
+            "metricExpressionTemplate": {
+              "metricExpressionType": "Absolute",
+              "functionType": "VALUE",
+              "metricPath": "Application Infrastructure Performance|Checkout|Custom Metrics|Queue|Depth"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

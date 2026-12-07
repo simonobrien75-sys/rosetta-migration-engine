@@ -1,0 +1,32 @@
+Rosetta observability migration engine
+Copyright 2026 Simon O'Brien
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party test data (not included in this repository)
+-------------------------------------------------------
+The evidence tests use the public Grafana community dashboards below. They are not
+redistributed here: scripts/fetch_real_dashboards.py downloads each one from grafana.com,
+where it remains the property of its author and is subject to that author's terms.
+
+- Kubernetes cluster monitoring (via Prometheus) (grafana.com dashboard 315): https://grafana.com/grafana/dashboards/315/
+- Docker and system monitoring (grafana.com dashboard 893): https://grafana.com/grafana/dashboards/893/
+- Node Exporter Full (grafana.com dashboard 1860): https://grafana.com/grafana/dashboards/1860/
+- Prometheus 2.0 Overview (grafana.com dashboard 3662): https://grafana.com/grafana/dashboards/3662/
+- JVM (Micrometer) (grafana.com dashboard 4701): https://grafana.com/grafana/dashboards/4701/
+- Kubernetes Cluster (Prometheus) (grafana.com dashboard 6417): https://grafana.com/grafana/dashboards/6417/
+- MySQL Overview (grafana.com dashboard 7362): https://grafana.com/grafana/dashboards/7362/
+- Prometheus Blackbox Exporter (grafana.com dashboard 7587): https://grafana.com/grafana/dashboards/7587/
+- PostgreSQL Database (grafana.com dashboard 9628): https://grafana.com/grafana/dashboards/9628/
+- RabbitMQ-Overview (grafana.com dashboard 10991): https://grafana.com/grafana/dashboards/10991/
+- Node Exporter Dashboard EN 20201010-StarsL.cn (grafana.com dashboard 11074): https://grafana.com/grafana/dashboards/11074/
+- Redis Dashboard for Prometheus Redis Exporter (helm stable/redis-ha) (grafana.com dashboard 11835): https://grafana.com/grafana/dashboards/11835/
+- Kubernetes apiserver (grafana.com dashboard 12006): https://grafana.com/grafana/dashboards/12006/
+- SpringBoot APM Dashboard (grafana.com dashboard 12900): https://grafana.com/grafana/dashboards/12900/
+- kube-state-metrics-v2 (grafana.com dashboard 13332): https://grafana.com/grafana/dashboards/13332/
+- Cadvisor exporter (grafana.com dashboard 14282): https://grafana.com/grafana/dashboards/14282/
+- ArgoCD (grafana.com dashboard 14584): https://grafana.com/grafana/dashboards/14584/
+- K8S Dashboard (grafana.com dashboard 15661): https://grafana.com/grafana/dashboards/15661/
+
+Product names (Dynatrace, Grafana, AppDynamics, Opsview, Prometheus, Terraform) are
+trademarks of their respective owners. This project is not affiliated with any of them.

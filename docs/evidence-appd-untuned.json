@@ -1,0 +1,1016 @@
+{
+  "seed": 20261102,
+  "draws": 10000,
+  "datasets": {
+    "extended": {
+      "n_rules": 15,
+      "cases": {
+        "headline": {
+          "counts": {
+            "fully_handled": 2,
+            "needs_edit": 6,
+            "do_not_migrate": 3,
+            "manual": 4,
+            "n": 15,
+            "automatic": 11,
+            "no_human_work": 5,
+            "automatic_pct": 73.33333333333333,
+            "no_human_work_pct": 33.333333333333336
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Checkout BT Health",
+                "mapped": 5,
+                "total": 6
+              },
+              {
+                "name": "JVM Tier Template",
+                "mapped": 6,
+                "total": 6
+              }
+            ],
+            "mapped": 11,
+            "total": 12
+          }
+        },
+        "complete": {
+          "counts": {
+            "fully_handled": 2,
+            "needs_edit": 6,
+            "do_not_migrate": 3,
+            "manual": 4,
+            "n": 15,
+            "automatic": 11,
+            "no_human_work": 5,
+            "automatic_pct": 73.33333333333333,
+            "no_human_work_pct": 33.333333333333336
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Checkout BT Health",
+                "mapped": 5,
+                "total": 6
+              },
+              {
+                "name": "JVM Tier Template",
+                "mapped": 6,
+                "total": 6
+              }
+            ],
+            "mapped": 11,
+            "total": 12
+          }
+        },
+        "suggested_only": {
+          "counts": {
+            "fully_handled": 0,
+            "needs_edit": 8,
+            "do_not_migrate": 3,
+            "manual": 4,
+            "n": 15,
+            "automatic": 11,
+            "no_human_work": 3,
+            "automatic_pct": 73.33333333333333,
+            "no_human_work_pct": 20.0
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Checkout BT Health",
+                "mapped": 5,
+                "total": 6
+              },
+              {
+                "name": "JVM Tier Template",
+                "mapped": 6,
+                "total": 6
+              }
+            ],
+            "mapped": 11,
+            "total": 12
+          }
+        },
+        "empty": {
+          "counts": {
+            "fully_handled": 0,
+            "needs_edit": 8,
+            "do_not_migrate": 3,
+            "manual": 4,
+            "n": 15,
+            "automatic": 11,
+            "no_human_work": 3,
+            "automatic_pct": 73.33333333333333,
+            "no_human_work_pct": 20.0
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Checkout BT Health",
+                "mapped": 0,
+                "total": 6
+              },
+              {
+                "name": "JVM Tier Template",
+                "mapped": 6,
+                "total": 6
+              }
+            ],
+            "mapped": 6,
+            "total": 12
+          }
+        }
+      },
+      "agreement": {
+        "n": 15,
+        "bucket_agree": 15,
+        "decision_agree": 15,
+        "both_agree": 15,
+        "rows": [
+          {
+            "id": 201,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "covered_by_builtin",
+            "got": "do_not_migrate",
+            "got_decision": "D-BT-BASELINE-DEFAULT",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 202,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "covered_by_builtin",
+            "got": "do_not_migrate",
+            "got_decision": "D-BT-BASELINE-DEFAULT",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 203,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static",
+            "got": "needs_edit",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 204,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 205,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "seasonal",
+            "got": "needs_edit",
+            "got_decision": "D-TIER-BASELINE-TREND",
+            "got_disposition": "seasonal"
+          },
+          {
+            "id": 206,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static",
+            "got": "needs_edit",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 207,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static_review",
+            "got": "needs_edit",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 208,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static",
+            "got": "fully_handled",
+            "got_decision": "D-EXPR-RATIO",
+            "got_disposition": "static"
+          },
+          {
+            "id": 209,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-ERRORS-SPECIFIC",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 210,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "static_review",
+            "got": "needs_edit",
+            "got_decision": "D-BACKEND-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 211,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-JMX",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 212,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-CUSTOM-METRIC",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 213,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "covered_by_builtin",
+            "got": "do_not_migrate",
+            "got_decision": "D-SERVER-BUILTIN",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 214,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "adaptive_review",
+            "got": "needs_edit",
+            "got_decision": "D-SE-BASELINE-CUSTOM",
+            "got_disposition": "adaptive_review"
+          },
+          {
+            "id": 215,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-EUM",
+            "got_disposition": "manual"
+          }
+        ]
+      },
+      "intervals": {
+        "n": 15,
+        "automatic": {
+          "k": 11,
+          "pct": 73.33333333333333,
+          "wilson": [
+            48.049565748447975,
+            89.10254675038264
+          ],
+          "bootstrap": [
+            46.666666666666664,
+            93.33333333333333
+          ]
+        },
+        "no_human_work": {
+          "k": 5,
+          "pct": 33.333333333333336,
+          "wilson": [
+            15.176324343669478,
+            58.2864524428801
+          ],
+          "bootstrap": [
+            13.333333333333334,
+            60.0
+          ]
+        }
+      }
+    },
+    "holdout": {
+      "n_rules": 52,
+      "cases": {
+        "headline": {
+          "counts": {
+            "fully_handled": 14,
+            "needs_edit": 15,
+            "do_not_migrate": 8,
+            "manual": 15,
+            "n": 52,
+            "automatic": 37,
+            "no_human_work": 22,
+            "automatic_pct": 71.15384615384616,
+            "no_human_work_pct": 42.30769230769231
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Estate Overview",
+                "mapped": 6,
+                "total": 10
+              },
+              {
+                "name": "Gateway JVM Template",
+                "mapped": 5,
+                "total": 6
+              },
+              {
+                "name": "Orders BT Health",
+                "mapped": 7,
+                "total": 8
+              }
+            ],
+            "mapped": 18,
+            "total": 24
+          }
+        },
+        "complete": {
+          "counts": {
+            "fully_handled": 17,
+            "needs_edit": 12,
+            "do_not_migrate": 8,
+            "manual": 15,
+            "n": 52,
+            "automatic": 37,
+            "no_human_work": 25,
+            "automatic_pct": 71.15384615384616,
+            "no_human_work_pct": 48.07692307692308
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Estate Overview",
+                "mapped": 7,
+                "total": 10
+              },
+              {
+                "name": "Gateway JVM Template",
+                "mapped": 6,
+                "total": 6
+              },
+              {
+                "name": "Orders BT Health",
+                "mapped": 7,
+                "total": 8
+              }
+            ],
+            "mapped": 20,
+            "total": 24
+          }
+        },
+        "suggested_only": {
+          "counts": {
+            "fully_handled": 0,
+            "needs_edit": 29,
+            "do_not_migrate": 8,
+            "manual": 15,
+            "n": 52,
+            "automatic": 37,
+            "no_human_work": 8,
+            "automatic_pct": 71.15384615384616,
+            "no_human_work_pct": 15.384615384615385
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Estate Overview",
+                "mapped": 6,
+                "total": 10
+              },
+              {
+                "name": "Gateway JVM Template",
+                "mapped": 5,
+                "total": 6
+              },
+              {
+                "name": "Orders BT Health",
+                "mapped": 7,
+                "total": 8
+              }
+            ],
+            "mapped": 18,
+            "total": 24
+          }
+        },
+        "empty": {
+          "counts": {
+            "fully_handled": 0,
+            "needs_edit": 29,
+            "do_not_migrate": 8,
+            "manual": 15,
+            "n": 52,
+            "automatic": 37,
+            "no_human_work": 8,
+            "automatic_pct": 71.15384615384616,
+            "no_human_work_pct": 15.384615384615385
+          },
+          "dashboards": {
+            "items": [
+              {
+                "name": "Estate Overview",
+                "mapped": 0,
+                "total": 10
+              },
+              {
+                "name": "Gateway JVM Template",
+                "mapped": 0,
+                "total": 6
+              },
+              {
+                "name": "Orders BT Health",
+                "mapped": 0,
+                "total": 8
+              }
+            ],
+            "mapped": 0,
+            "total": 24
+          }
+        }
+      },
+      "agreement": {
+        "n": 52,
+        "bucket_agree": 48,
+        "decision_agree": 50,
+        "both_agree": 48,
+        "rows": [
+          {
+            "id": 301,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 302,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 303,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 304,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 305,
+            "bucket_ok": false,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "needs_edit",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 306,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-BT-BASELINE-DEFAULT",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 307,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-BT-BASELINE-DEFAULT",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 308,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BT-BASELINE-SPECIFIC",
+            "got_disposition": "seasonal"
+          },
+          {
+            "id": 309,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BT-BASELINE-SPECIFIC",
+            "got_disposition": "adaptive"
+          },
+          {
+            "id": 310,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 311,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 312,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BT-BASELINE-SPECIFIC",
+            "got_disposition": "seasonal"
+          },
+          {
+            "id": 313,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-WITHIN-BASELINE",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 314,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 315,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-AGG-COUNT",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 316,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BT-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 317,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-TIER-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 318,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-TIER-BASELINE-TREND",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 319,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-TIER-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 320,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-TIER-BASELINE-TREND",
+            "got_disposition": "seasonal"
+          },
+          {
+            "id": 321,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 322,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 323,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 324,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-NODE-HW-BUILTIN",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 325,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 326,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-SERVER-BUILTIN",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 327,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-SERVER-BUILTIN",
+            "got_disposition": "static"
+          },
+          {
+            "id": 328,
+            "bucket_ok": false,
+            "decision_ok": false,
+            "expected": "needs_edit",
+            "got": "do_not_migrate",
+            "got_decision": "D-NODE-HW-BUILTIN",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 329,
+            "bucket_ok": false,
+            "decision_ok": false,
+            "expected": "do_not_migrate",
+            "got": "manual",
+            "got_decision": "D-SERVER-BUILTIN",
+            "got_disposition": "static"
+          },
+          {
+            "id": 330,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-NODE-HW-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 331,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-OAP-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 332,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-OAP-BASELINE",
+            "got_disposition": "covered_by_builtin"
+          },
+          {
+            "id": 333,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-EXPR-RATIO",
+            "got_disposition": "static"
+          },
+          {
+            "id": 334,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-EXPR-BASELINE",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 335,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-OAP-STATIC",
+            "got_disposition": "static"
+          },
+          {
+            "id": 336,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-SE",
+            "got_disposition": "static"
+          },
+          {
+            "id": 337,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-SE-BASELINE-CUSTOM",
+            "got_disposition": "adaptive_review"
+          },
+          {
+            "id": 338,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-SE",
+            "got_disposition": "seasonal"
+          },
+          {
+            "id": 339,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BACKEND-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 340,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-BACKEND-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 341,
+            "bucket_ok": false,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "manual",
+            "got_decision": "D-BACKEND-STATIC",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 342,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "needs_edit",
+            "got": "needs_edit",
+            "got_decision": "D-ERRORS-ALL",
+            "got_disposition": "static_review"
+          },
+          {
+            "id": 343,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-ERRORS-SPECIFIC",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 344,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-JMX",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 345,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-CUSTOM-METRIC",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 346,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-EUM",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 347,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-EUM",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 348,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-IP",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 349,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-DB",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 350,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "do_not_migrate",
+            "got": "do_not_migrate",
+            "got_decision": "D-OTHER",
+            "got_disposition": "dropped"
+          },
+          {
+            "id": 351,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "manual",
+            "got": "manual",
+            "got_decision": "D-EUM",
+            "got_disposition": "manual"
+          },
+          {
+            "id": 352,
+            "bucket_ok": true,
+            "decision_ok": true,
+            "expected": "fully_handled",
+            "got": "fully_handled",
+            "got_decision": "D-TIER-STATIC",
+            "got_disposition": "static"
+          }
+        ]
+      },
+      "intervals": {
+        "n": 52,
+        "automatic": {
+          "k": 37,
+          "pct": 71.15384615384616,
+          "wilson": [
+            57.727211852705494,
+            81.67003965314451
+          ],
+          "bootstrap": [
+            57.69230769230769,
+            82.6923076923077
+          ]
+        },
+        "no_human_work": {
+          "k": 22,
+          "pct": 42.30769230769231,
+          "wilson": [
+            29.86805199585696,
+            55.80567472928849
+          ],
+          "bootstrap": [
+            28.846153846153847,
+            55.76923076923077
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "headline": {
+      "n": 67,
+      "automatic": {
+        "k": 48,
+        "pct": 71.64179104477611,
+        "wilson": [
+          59.90676161824684,
+          81.02971888054304
+        ],
+        "bootstrap": [
+          61.19402985074627,
+          82.08955223880596
+        ]
+      },
+      "no_human_work": {
+        "k": 27,
+        "pct": 40.298507462686565,
+        "wilson": [
+          29.390492702120323,
+          52.258671212215226
+        ],
+        "bootstrap": [
+          28.35820895522388,
+          52.23880597014925
+        ]
+      }
+    },
+    "cases": {
+      "headline": {
+        "fully_handled": 16,
+        "needs_edit": 21,
+        "do_not_migrate": 11,
+        "manual": 19,
+        "n": 67,
+        "automatic": 48,
+        "no_human_work": 27,
+        "automatic_pct": 71.64179104477611,
+        "no_human_work_pct": 40.298507462686565
+      },
+      "complete": {
+        "fully_handled": 19,
+        "needs_edit": 18,
+        "do_not_migrate": 11,
+        "manual": 19,
+        "n": 67,
+        "automatic": 48,
+        "no_human_work": 30,
+        "automatic_pct": 71.64179104477611,
+        "no_human_work_pct": 44.776119402985074
+      },
+      "suggested_only": {
+        "fully_handled": 0,
+        "needs_edit": 37,
+        "do_not_migrate": 11,
+        "manual": 19,
+        "n": 67,
+        "automatic": 48,
+        "no_human_work": 11,
+        "automatic_pct": 71.64179104477611,
+        "no_human_work_pct": 16.417910447761194
+      },
+      "empty": {
+        "fully_handled": 0,
+        "needs_edit": 37,
+        "do_not_migrate": 11,
+        "manual": 19,
+        "n": 67,
+        "automatic": 48,
+        "no_human_work": 11,
+        "automatic_pct": 71.64179104477611,
+        "no_human_work_pct": 16.417910447761194
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "application": "ecommerce",
+  "_fixture_note": "Synthetic. Shape follows the Splunk AppDynamics Policy API 25.10 (GET /controller/alerting/rest/v1/applications/{id}/policies/{policyId}). '_expected' gives the phase-1 disposition from docs/appd-workstream.md section 5.",
+  "policies": [
+    {
+      "id": 31, "name": "Payments critical to on-call", "enabled": true, "executeActionsInBatch": true,
+      "_expected": {"route": "workflow:webhook (PagerDuty-like) + email", "trigger": "problem active, event.category ERROR/SLOWDOWN, tagged appd.application:ecommerce + tier Payment"},
+      "actions": [
+        {"actionName": "Page on-call (webhook)", "actionType": "HTTP_REQUEST"},
+        {"actionName": "Email payments team", "actionType": "EMAIL"}
+      ],
+      "events": {
+        "healthRuleEvents": {
+          "healthRuleEventTypes": ["HEALTH_RULE_OPEN_CRITICAL", "HEALTH_RULE_UPGRADED", "HEALTH_RULE_CLOSE_CRITICAL"],
+          "healthRuleScope": {"healthRuleScopeType": "SPECIFIC_HEALTH_RULES",
+                              "healthRules": ["Checkout and payment BTs slow", "Payment tier load drop vs weekly pattern"]}
+        },
+        "otherEvents": ["APP_SERVER_RESTART", "DEADLOCK"]
+      },
+      "selectedEntities": {
+        "selectedEntityType": "SPECIFIC_ENTITIES",
+        "entities": [
+          {"entityType": "TIER_NODE", "tierOrNode": "TIER_AFFECTED_ENTITIES",
+           "typeofNode": "ALL_NODES", "affectedTiers": {"affectedTierScope": "SPECIFIC_TIERS", "tiers": ["Payment"]}}
+        ]
+      }
+    },
+    {
+      "id": 32, "name": "All warnings to ops mailbox", "enabled": true, "executeActionsInBatch": true,
+      "_expected": {"route": "workflow:email (or simple workflow)", "trigger": "problem active, any category, tagged appd.application:ecommerce"},
+      "actions": [{"actionName": "Email ops mailbox", "actionType": "EMAIL"}],
+      "events": {
+        "healthRuleEvents": {
+          "healthRuleEventTypes": ["HEALTH_RULE_OPEN_WARNING", "HEALTH_RULE_OPEN_CRITICAL"],
+          "healthRuleScope": {"healthRuleScopeType": "ALL_HEALTH_RULES"}
+        }
+      },
+      "selectedEntities": {"selectedEntityType": "ANY_ENTITY"}
+    },
+    {
+      "id": 33, "name": "Capture diagnostics on slow checkout", "enabled": true, "executeActionsInBatch": false,
+      "_expected": {"route": "drop", "reason": "diagnostic/thread-dump actions are unnecessary: DT captures traces and thread data continuously"},
+      "actions": [
+        {"actionName": "Diagnose checkout BT", "actionType": "DIAGNOSTIC_BUSINESS_TRANSACTIONS"},
+        {"actionName": "Thread dump checkout nodes", "actionType": "THREAD_DUMP"}
+      ],
+      "events": {
+        "healthRuleEvents": {
+          "healthRuleEventTypes": ["HEALTH_RULE_OPEN_CRITICAL"],
+          "healthRuleScope": {"healthRuleScopeType": "SPECIFIC_HEALTH_RULES", "healthRules": ["Checkout and payment BTs slow"]}
+        },
+        "otherEvents": ["SLOW", "VERY_SLOW", "STALL"]
+      },
+      "selectedEntities": {
+        "selectedEntityType": "SPECIFIC_ENTITIES",
+        "entities": [{"entityType": "BUSINESS_TRANSACTION", "selectedBusinessTransactions": {"businessTransactionScope": "SPECIFIC_BUSINESS_TRANSACTIONS", "businessTransactions": ["Checkout"]}}]
+      }
+    },
+    {
+      "id": 34, "name": "Raise Jira for anomalies", "enabled": false, "executeActionsInBatch": true,
+      "_expected": {"route": "workflow:jira (manual, disabled in source)", "trigger": "anomaly events -> Davis problems (built-in)"},
+      "actions": [{"actionName": "Create Jira ticket", "actionType": "CREATE_UPDATE_JIRA"}],
+      "events": {"anomalyEvents": ["ANOMALY_OPEN_CRITICAL"]},
+      "selectedEntities": {"selectedEntityType": "ANY_ENTITY"}
+    }
+  ]
+}

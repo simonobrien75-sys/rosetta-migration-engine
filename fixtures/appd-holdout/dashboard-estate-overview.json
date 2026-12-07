@@ -1,0 +1,337 @@
+{
+ "schemaVersion": null,
+ "dashboardFormatVersion": "4.0",
+ "name": "Estate Overview",
+ "description": "Synthetic holdout dashboard mixing app, tier, backend, custom and EUM series.",
+ "properties": [],
+ "templateEntityType": null,
+ "associatedEntityTemplates": null,
+ "minutesBeforeAnchorTime": 60,
+ "refreshInterval": 120000,
+ "height": 1024,
+ "width": 1440,
+ "canvasType": "CANVAS_TYPE_ABSOLUTE",
+ "layoutType": "",
+ "warRoom": false,
+ "template": false,
+ "widgetTemplates": [
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Application ART",
+   "x": 0,
+   "y": 0,
+   "width": 720,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Overall Application Performance|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Application errors and calls",
+   "x": 720,
+   "y": 0,
+   "width": 720,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true,
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Errors",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Errors",
+       "metricPath": "Overall Application Performance|Errors per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    },
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Calls",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Calls",
+       "metricPath": "Overall Application Performance|Calls per Minute",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Gateway tier ART",
+   "x": 0,
+   "y": 300,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Overall Application Performance|Gateway|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Catalog tier ART",
+   "x": 480,
+   "y": 300,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Overall Application Performance|Catalog|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Reporting tier ART",
+   "x": 960,
+   "y": 300,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Overall Application Performance|Reporting|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Orders DB ART",
+   "x": 0,
+   "y": 600,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     true
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "ART",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "ART",
+       "metricPath": "Backends|Discovered backend call - ORDERS-Postgres|Average Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "TimeSeriesGraph",
+   "title": "Queue depth",
+   "x": 480,
+   "y": 600,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Depth",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Depth",
+       "metricPath": "Application Infrastructure Performance|Orders|Custom Metrics|Queue|Depth",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "Page load",
+   "x": 960,
+   "y": 600,
+   "width": 480,
+   "height": 300,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "EUM",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "EUM",
+       "metricPath": "End User Experience|Web|End User Response Time (ms)",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "MetricLabel",
+   "title": "Slow calls",
+   "x": 0,
+   "y": 900,
+   "width": 480,
+   "height": 120,
+   "_expected": {
+    "tile": "data",
+    "series_mapped": [
+     false
+    ]
+   },
+   "dataSeriesTemplates": [
+    {
+     "seriesType": "LINE",
+     "metricType": "METRIC_DATA",
+     "name": "Slow",
+     "metricMatchCriteriaTemplate": {
+      "entityMatchCriteria": null,
+      "metricExpressionTemplate": {
+       "metricExpressionType": "Absolute",
+       "functionType": "VALUE",
+       "displayName": "Slow",
+       "metricPath": "Overall Application Performance|Number of Slow Calls",
+       "relativeMetricPath": null
+      },
+      "applicationName": "retail-platform"
+     }
+    }
+   ]
+  },
+  {
+   "widgetType": "AnalyticsWidget",
+   "title": "ADQL loyalty",
+   "x": 480,
+   "y": 900,
+   "width": 960,
+   "height": 120,
+   "_expected": {
+    "tile": "markdown",
+    "series_mapped": []
+   },
+   "dataSeriesTemplates": null
+  }
+ ]
+}

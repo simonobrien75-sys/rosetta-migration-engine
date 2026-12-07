@@ -1,0 +1,6 @@
+source_system,match_type,source_pattern,label_filter,dt_metric_key,dql_metric,unit_source,unit_target,conversion,direction,critical_event_type,confidence,notes,source_type,dql_kind,equivalence
+opsview,exact,check_icmp,,builtin:host.availability.state,dt.host.availability,ms,state,x,BELOW,AVAILABILITY,low,RTT/loss needs a Synthetic ICMP monitor (same as check_ping),gauge,gauge,approximate
+opsview,exact,check_fping,,builtin:host.availability.state,dt.host.availability,ms,state,x,BELOW,AVAILABILITY,low,RTT/loss needs a Synthetic ICMP monitor (same as check_ping),gauge,gauge,approximate
+opsview,exact,check_nt:MEMUSE,,builtin:host.mem.usage,dt.host.memory.usage,percent used,percent used,x,ABOVE,ERROR,medium,Windows memory used % (check_nt MEMUSE -w/-c),gauge,gauge,approximate
+opsview,exact,check_nt:CPULOAD,,builtin:host.cpu.usage,dt.host.cpu.usage,percent,percent,x,ABOVE,ERROR,medium,check_nt CPULOAD -l minutes;warn;crit is an averaged value,gauge,gauge,approximate
+opsview,exact,check_nt:USEDDISKSPACE,,builtin:host.disk.free,dt.host.disk.free,percent used,percent free,100-x,ABOVE,ERROR,medium,check_nt used % inverted to free %; condition flips,gauge,gauge,approximate
