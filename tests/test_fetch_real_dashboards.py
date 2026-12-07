@@ -38,7 +38,10 @@ def test_downloads_and_reports_a_match(tmp_path, monkeypatch, capsys):
 
     assert fetch_real.main([], opener) == 0
     assert urls == ["https://grafana.com/api/dashboards/1860/revisions/latest/download"]
-    assert (tmp_path / "fixtures/real/grafana/x.json").read_bytes() == body
+    saved = json.loads((tmp_path / "fixtures/real/grafana/x.json").read_text(encoding="utf-8"))
+    source = saved.pop("_dtmigrate_fixture_source")       # provenance stamp added by the script
+    assert saved == json.loads(body)
+    assert source["id"] == 1860 and source["downloaded"] == fetch_real.MEASURED_ON
     assert "1/1 dashboards match" in capsys.readouterr().out
 
 

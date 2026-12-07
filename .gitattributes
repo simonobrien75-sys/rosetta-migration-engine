@@ -1,0 +1,2 @@
+# Holdout fixtures are hash-pinned (PREREGISTRATION.sha256): store the bytes exactly as they are
+fixtures/appd-holdout/* -text
